@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "ai_in_3d_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Холл лаборатории нейросетей — математика за ИИ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0f1e; --panel:#111a30; --panel2:#18233f; --line:#27345a;
+  --text:#e9edf9; --muted:#9aa7c7;
+  --pink:#ff8fc7; --blue:#6fb1ff; --yellow:#ffd76a; --green:#7fe0a8; --purple:#b79cff; --red:#ff6b5e;
+  --acc:var(--blue);
+  --body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --head:var(--body); --mono:var(--body);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.65;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:18px;padding:10px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;line-height:1.15;margin-right:auto}
+.brand small{font-size:12px;font-weight:700;color:var(--yellow);margin-bottom:2px}
+.brand h1{font-size:22px;margin:0;font-weight:900;letter-spacing:-.02em}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 13px;cursor:pointer;font-size:13.5px;color:var(--muted);white-space:nowrap}
+nav button:hover{color:var(--text);border-color:var(--muted)}
+nav button[aria-pressed="true"]{background:var(--c,var(--blue));border-color:var(--c,var(--blue));color:#0a0f1e;font-weight:700}
+nav button:focus-visible,.btn:focus-visible,.card:focus-visible{outline:2px solid #fff;outline-offset:2px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 390px;min-height:0}
+#stage{position:relative;min-height:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#17224a 0%,#0a0f1e 62%)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;font-size:12.5px;color:var(--text);text-shadow:0 1px 3px #000,0 0 8px #0a0f1e;will-change:transform}
+.lb.title{font-size:14.5px;font-weight:700;padding:3px 13px;border-radius:999px;color:#0a0f1e;background:var(--c);text-shadow:none}
+.lb.stage{font-size:13.5px;font-weight:700;color:var(--yellow)}
+.lb.num{font-size:12.5px;font-weight:500;background:#0a0f1ecc;border:1px solid var(--line);border-radius:6px;padding:0 6px;text-shadow:none}
+.lb.big{font-size:14.5px;font-weight:700;background:#0a0f1ee6;border:1px solid var(--c,var(--line));border-radius:8px;padding:1px 8px;text-shadow:none}
+.lb.note{color:var(--muted)}
+.lb.ctr{text-align:center;line-height:1.3}
+.lb.sym{font-size:17px;font-weight:700}
+.lb.sig{font-size:26px;font-weight:900}
+.lb.say{background:#fff;color:#141a2e;text-shadow:none;font-size:13px;font-weight:500;line-height:1.45;padding:6px 11px;border-radius:12px;white-space:normal;width:max-content;max-width:230px;box-shadow:0 4px 14px #0008}
+.lb.say::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.lb.say b{color:#b0307a}
+.talk{display:grid;gap:8px;margin:12px 0 4px}
+.talk div{display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:start}
+.talk img,.crew img{width:46px;height:46px;border-radius:50%;background:#22305a;border:2px solid var(--line);object-fit:cover}
+.talk p{margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:4px 12px 12px 12px;padding:7px 11px;font-size:14px}
+.talk p b{display:block;font-size:12px;color:var(--acc)}
+.crew{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 10px}
+.crew div{display:grid;grid-template-columns:46px 1fr;gap:8px;align-items:center;font-size:12px;color:var(--muted);line-height:1.35}
+.crew b{display:block;color:var(--text);font-size:13px}
+#hint{position:absolute;left:14px;bottom:12px;font-size:12px;color:var(--muted);background:#0a0f1ecc;border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+#fail{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:30px;color:var(--muted)}
+aside{border-left:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:18px 18px 26px}
+aside section{display:none}
+aside section.on{display:block}
+aside h2{font-size:21px;font-weight:900;letter-spacing:-.02em;margin:0 0 8px;color:var(--acc);line-height:1.3}
+aside h3{font-size:13px;margin:18px 0 8px;color:var(--muted);font-weight:700;letter-spacing:.04em}
+aside p{margin:0 0 10px}
+.three{background:var(--panel2);border-left:3px solid var(--acc);border-radius:0 10px 10px 0;padding:10px 12px;margin:10px 0 4px}
+.three p{margin:0 0 4px}.three p:last-child{margin:0}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.kv.k4{grid-template-columns:repeat(4,1fr)}
+.kv div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.kv span{display:block;font-size:11.5px;color:var(--muted)}
+.kv b{font-size:17px;font-weight:700}
+.row{display:grid;grid-template-columns:74px 1fr 52px;align-items:center;gap:8px;margin:5px 0}
+.row label{font-size:13px;color:var(--muted)}
+.row output{font-size:13px;font-weight:500;text-align:right}
+input[type=range]{width:100%;accent-color:var(--acc);height:22px}
+select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.row:has(select){grid-template-columns:74px 1fr 0}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13.5px}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#0a0f1e;font-weight:700}
+.btn[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
+.status{font-size:13px;color:var(--yellow);min-height:21px;margin:6px 0 0}
+.formula{font-size:14.5px;background:#0a0f1e;border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;white-space:nowrap}
+.sumbox{background:#0a0f1e;border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:0 14px;font-size:14px}
+.sumbox span{color:var(--muted);font-size:12.5px}
+.sumbox b{text-align:right;font-weight:400}
+.sumbox .tot{border-top:1px solid var(--muted);padding-top:3px;margin-top:3px;font-weight:600;color:var(--yellow)}
+.sumbox .out{color:var(--pink);font-weight:600}
+.cards{display:grid;gap:8px;margin-top:6px}
+.card{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer}
+.card:hover{border-color:var(--c)}
+.card i{font-style:normal;font-weight:900;font-size:16px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#0a0f1e}
+.card b{display:block;font-size:14.5px}.card span{font-size:12.5px;color:var(--muted)}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+.steps li{border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:13.5px;color:var(--muted)}
+.steps li.now{border-color:var(--acc);color:var(--text);background:var(--panel2)}
+.steps li b{color:var(--acc)}
+#lossplot{width:100%;height:110px;display:block;background:#0a0f1e;border:1px solid var(--line);border-radius:10px}
+.legend{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#2b6cff,#29d3e6,#7be07f,#ffd84d,#ff5a4d)}
+.foot{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.foot p{margin:0 0 4px}
+@media (max-width:860px){
+  body{overflow:auto;height:auto}
+  main{display:block}
+  #stage{height:56vh;min-height:330px}
+  aside{border-left:0;border-top:1px solid var(--line);overflow:visible}
+  .brand h1{font-size:19px}
+  .lb.title{font-size:12px;padding:2px 9px}
+  .lb.say{font-size:11px;max-width:150px}
+  .lb{font-size:10.5px}
+  .lb.big{font-size:12px;padding:0 5px}
+  .lb.num{font-size:10.5px;padding:0 4px}
+  .lb.stage,.lb.wl{display:none!important}
+  header{padding:8px 12px}
+  nav{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  body.present{overflow:hidden;height:100%}
+}
+#pbar{display:none;position:fixed;top:10px;right:12px;z-index:20;gap:6px;align-items:center;background:#0a0f1ee6;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 14px;font-size:13.5px}
+#pbar button{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 11px;cursor:pointer;color:var(--text)}
+body.present header,body.present aside{display:none}
+body.present main{grid-template-columns:1fr}
+body.present #pbar{display:flex}
+body.present #stage{height:100vh}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Холл лаборатории нейросетей — математика за ИИ">
+<meta name="dc.title" content="Холл лаборатории нейросетей — математика за ИИ">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Лаборатория нейросетей — ИИ в 3D">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header>
+  <div class="brand">
+    <small><a href="../" style="color:inherit;text-decoration:none">Лаборатория нейросетей</a> · вестибюль</small>
+    <h1>Математика за ИИ</h1>
+  </div>
+  <nav id="tabs" aria-label="Переход по разделам">
+    <button data-s="0" aria-pressed="true">Общий вид</button>
+    <button data-s="6" style="--c:#ff7ab8">Верхний этаж · чертёж нейрона</button>
+    <button data-s="1" style="--c:var(--pink)">① Ландшафт потерь</button>
+    <button data-s="2" style="--c:var(--blue)">② Нейросеть</button>
+    <button data-s="3" style="--c:var(--yellow)">③ Один нейрон</button>
+    <button data-s="4" style="--c:var(--green)">④ Функции активации</button>
+    <button data-s="5" style="--c:var(--purple)">⑤ Прямой и обратный проход</button>
+    <button id="pOn" type="button" style="border-style:dashed">Смотреть доклад</button>
+  </nav>
+</header>
+<div id="pbar" role="toolbar" aria-label="Смотреть доклад"><span id="pName"></span><button id="pL" aria-label="Предыдущий раздел">←</button><button id="pR" aria-label="Следующий раздел">→</button><button id="pX">Выйти</button></div>
+<main>
+  <div id="stage">
+    <canvas id="gl"></canvas>
+    <div id="labels"></div>
+    <div id="hint">Перетаскивание: вращение · колесо/два пальца: масштаб · нажатие на раздел: войти</div>
+    <div id="fail">Не удалось загрузить 3D-сцену.<br>Проверьте интернет и поддержку WebGL. Объяснения справа можно читать и без неё.</div>
+  </div>
+  <aside id="panel">
+
+    <section data-p="0" class="on">
+      <h2>Картинку мы поставили на 3D-доску</h2>
+      <div class="three">
+        <p>Когда ИИ «учится», он ищет числа, которые <b>уменьшают ошибку (потерю)</b>.</p>
+        <p>Эти числа — <b>веса и смещения</b>, у каждого нейрона свои.</p>
+        <p>Над головой — <b>чертёж одного нейрона</b>; пять секций внизу разбирают его детали по одной.</p>
+      </div>
+      <h3>Первые впечатления от 3D</h3>
+      <div class="talk"><div><img src="../assets/doctor_E01.webp" alt=""><p><b>Доктор</b>На плоскости я всегда показывал вам только лицо. Теперь видно и хвостик сзади. Когда объясняю, рука и правда поднимается — здорово.</p></div><div><img src="../assets/haru_E01.webp" alt=""><p><b>Ассистент (Хару)</b>Обойдите кругом — это всё я! Синяя полоска на затылке — наконец-то видна.</p></div><div><img src="../assets/fruitfly_E13.webp" alt=""><p><b>Исследователь-дрозофила</b>Проверьте сами, все ли шесть ножек и крылья на месте — поверните и убедитесь.</p></div><div><img src="../assets/jupanbot_E01.webp" alt=""><p><b>АбаБот</b>Теперь я могу стоять на доске на гусеницах. Видны и задние вентиляционные отверстия.</p></div><div><img src="../assets/sia_E13.webp" alt=""><p><b>Сия</b>Бант на спине завязан так, чтобы не растрепаться.</p></div><div><img src="../assets/moa_E04.webp" alt=""><p><b>Моа</b>Когда мы стоим рядом, видно, что я самая низенькая… Но всё равно здорово быть вместе!</p></div></div>
+      <h3>Сегодняшние гиды по лаборатории</h3>
+      <div class="crew">
+        <div><img src="../assets/haru_E01.webp" alt=""><span><b>Ассистент (Хару)</b>① катание шарика</span></div>
+        <div><img src="../assets/doctor_E13.webp" alt=""><span><b>Доктор</b>② пояснения</span></div>
+        <div><img src="../assets/jupanbot_E13.webp" alt=""><span><b>АбаБот</b>③ расчёт</span></div>
+        <div><img src="../assets/fruitfly_E13.webp" alt=""><span><b>Исследователь-дрозофила</b>④ проверка</span></div>
+        <div><img src="../assets/sia_E13.webp" alt=""><span><b>Сия</b>⑤ оценка ошибки</span></div>
+        <div><img src="../assets/moa_E01.webp" alt=""><span><b>Моа</b>⑤ поддержка</span></div>
+      </div>
+      <h3>Выбрать секцию</h3>
+      <div class="cards">
+        <button class="card" data-s="6" style="--c:#ff7ab8"><i>↑</i><div><b>Верхний этаж · чертёж одного нейрона</b><span>сначала посмотрите картинку, которую разберут нижние секции</span></div></button>
+        <button class="card" data-s="1" style="--c:var(--pink)"><i>1</i><div><b>Ландшафт потерь</b><span>катим шарик, чтобы найти самое низкое место</span></div></button>
+        <button class="card" data-s="2" style="--c:var(--blue)"><i>2</i><div><b>Нейросеть (издалека)</b><span>входной слой → скрытый слой → выходной слой</span></div></button>
+        <button class="card" data-s="3" style="--c:var(--yellow)"><i>3</i><div><b>Что делает один нейрон</b><span>умножить, сложить, изогнуть</span></div></button>
+        <button class="card" data-s="4" style="--c:var(--green)"><i>4</i><div><b>Функции активации</b><span>ReLU и сигмоида</span></div></button>
+        <button class="card" data-s="5" style="--c:var(--purple)"><i>5</i><div><b>Прямой и обратный проход</b><span>один цикл, по которому маленькая сеть действительно учится</span></div></button>
+      </div>
+      <h3>Когда всё посмотрели</h3>
+      <div class="btns"><a class="btn pri" style="text-decoration:none" href="../floors/?f=1">↑ Подняться на 1 этаж — перцептрон</a><a class="btn" style="text-decoration:none;color:var(--text)" href="../">Общий вид здания</a></div>
+      <div class="foot">
+        <p>Текст · Ан Сангсун (генеральный директор M-Robo)</p>
+        <p>Материал основан на инфографике «Mathematics Behind AI» (ML Tut). 3D-сцена и тексты созданы заново.</p>
+        <p>Цифры на экране — иллюстративные примеры для объяснения понятий.</p>
+        <p>Имена персонажей и сеттинг © Ан Сансун</p>
+      </div>
+    </section>
+
+    <section data-p="6" style="--acc:#ff7ab8">
+      <h2>Верхний этаж · чертёж одного нейрона</h2>
+      <div class="three">
+        <p>Крупный план одного <b>нейрона</b> — того самого шарика из нейросети.</p>
+        <p>Вход x умножается на вес w, результаты <b>складываются в Σ</b>, затем проходят через функцию активации и выходят наружу.</p>
+        <p><b>Внутри розового пунктира</b> — один нейрон.</p>
+      </div>
+      <div class="talk"><div><img src="../assets/doctor_E13.webp" alt=""><p><b>Доктор</b>Верхний этаж — чертёж, нижний — опыт. У каждой детали чертежа внизу есть место, где её разбирают.</p></div><div><img src="../assets/haru_E01.webp" alt=""><p><b>Ассистент (Хару)</b>Пойду вниз по розовым лучам!</p></div></div>
+      <h3>Обозначения</h3>
+      <div class="sumbox">
+        <span>x₁ … xₙ</span><b>входы</b>
+        <span>w₁ⱼ … wₙⱼ</span><b>веса, ведущие в j-й нейрон</b>
+        <span>Σ</span><b>сложить все произведения</b>
+        <span>Sⱼ</span><b>результат сложения</b>
+        <span>функция активации</span><b>изогнуть сумму</b>
+        <span>Oⱼ</span><b>выход этого нейрона</b>
+      </div>
+      <h3>Посмотреть на нижних этажах</h3>
+      <div class="btns">
+        <button class="btn" data-s="3">③ Веса и расчёт Σ</button>
+        <button class="btn" data-s="4">④ Функции активации</button>
+        <button class="btn" data-s="2">② Нейросеть из нейронов</button>
+        <button class="btn" data-s="5">⑤ Как менять веса</button>
+      </div>
+      <h3>Сравнить с настоящим нейроном</h3>
+      <p>Оригиналы, которые копирует эта схема, — <a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/" style="color:var(--acc)">Лаборатория дрозофилы</a> (мозг мушки и глубокое обучение) и <a href="https://adminmrobo.github.io/neuralink_animal_brain_ai/" style="color:var(--acc)">Neuralink и мозг животных</a>.</p>
+    </section>
+
+    <section data-p="1" style="--acc:var(--pink)">
+      <h2>① Учимся, уменьшая потерю</h2>
+      <div class="three">
+        <p>Два направления на дне — <b>два веса</b>, высота — <b>потеря</b> (насколько ошибаемся).</p>
+        <p>Шарик спускается с места, где стоит, по <b>самому крутому склону</b>, шаг за шагом.</p>
+        <p>Размер шага — это <b>скорость обучения</b>.</p>
+      </div>
+      <div class="talk"><div><img src="../assets/haru_E04.webp" alt=""><p><b>Ассистент (Хару)</b>Доктор, а как шарик понимает, где спуск?</p></div><div><img src="../assets/doctor_E13.webp" alt=""><p><b>Доктор</b>Смотреть далеко не нужно. По наклону под ногами выбираем самый крутой путь, делаем шаг и повторяем.</p></div></div>
+      <div class="btns">
+        <button class="btn pri" id="gdPlay">▶ Катить</button>
+        <button class="btn" id="gdStep">Шаг</button>
+        <button class="btn" id="gdReset">К началу</button>
+      </div>
+      <div class="row"><label for="gdLr">Скорость обучения</label><input id="gdLr" type="range" min="0.05" max="4" step="0.05" value="0.4"><output id="gdLrO">0.40</output></div>
+      <h3>Старт</h3>
+      <div class="btns">
+        <button class="btn" data-start="-0.5,-1.5">Рядом с холмом</button>
+        <button class="btn" data-start="-1.7,0.3">Левый склон</button>
+        <button class="btn" data-start="1.8,-1.7">Дальний угол</button>
+        <button class="btn" data-start="r">Случайно</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted)">Можно и кликнуть по ландшафту — шарик стартует оттуда.</p>
+      <div class="kv k4">
+        <div><span>Шаг</span><b id="gdN">0</b></div>
+        <div><span>Вес 1</span><b id="gdA">0</b></div>
+        <div><span>Вес 2</span><b id="gdB">0</b></div>
+        <div><span>Потеря</span><b id="gdL">0</b></div>
+      </div>
+      <p class="status" id="gdS"></p>
+      <div class="legend">Низкая потеря<i></i>Высокая потеря</div>
+      <h3>Что попробовать</h3>
+      <p>Поднимите скорость обучения до максимума (4.0) — шарик будет прыгать через дно и никак не сядет. Старт «Левый склон» со скоростью 0.4 остановит его в <b>маленькой ямке</b>, а не в самом низу; при 2.0 он перепрыгивает ямку.</p>
+      <h3>Подробнее</h3>
+      <p>Функцию потерь и градиентный спуск на реальных данных (158 рыб) разбирает <a href="https://adminmrobo.github.io/fish_market_learning_epoch_etc/02_loss_and_gradient.html" style="color:var(--acc)">глава 2 лаборатории Fish Market</a>, скорость обучения — <a href="https://adminmrobo.github.io/fish_market_learning_epoch_etc/03_rate_batch_epoch.html" style="color:var(--acc)">глава 3</a>.</p>
+    </section>
+
+    <section data-p="2" style="--acc:var(--blue)">
+      <h2>② Нейросеть издалека</h2>
+      <div class="three">
+        <p><b>Входной слой</b> получает признаки данных.</p>
+        <p><b>Скрытые слои</b> в несколько этажей учат сложные закономерности.</p>
+        <p><b>Выходной слой</b> выдаёт предсказание.</p>
+      </div>
+      <div class="talk"><div><img src="../assets/doctor_E13.webp" alt=""><p><b>Доктор</b>Издалека слоёв всего три вида: принимающие, учащиеся и отвечающие.</p></div><div><img src="../assets/haru_E01.webp" alt=""><p><b>Ассистент (Хару)</b>На каждой линии по числу, и обучение — это их переписывание.</p></div></div>
+      <p>Каждый шарик — нейрон, каждая линия — вес. Свет — путь сигнала слева направо.</p>
+      <h3>Задача, которую решает обучение</h3>
+      <div class="formula">min<sub>w,b</sub> &nbsp;(1/n) Σ<sub>i=1…n</sub> ℒ( h(x<sub>i</sub>; w, b), y<sub>i</sub> )</div>
+      <p style="margin-top:10px">Как читать: по n примерам берём среднее от разницы (ℒ, потеря) между <b>предсказанием h(x)</b> и <b>правильным ответом y</b>, и ищем <b>веса w и смещение b</b>, при которых это среднее минимально. Именно это делает катание шарика в секции ①.</p>
+      <div class="kv">
+        <div><span>Нейронов на схеме</span><b id="nnN">0</b></div>
+        <div><span>Весов (линий)</span><b id="nnE">0</b></div>
+      </div>
+    </section>
+
+    <section data-p="3" style="--acc:var(--yellow)">
+      <h2>③ Что делает один нейрон</h2>
+      <div class="three">
+        <p>Каждый вход <b>умножается на вес.</b></p>
+        <p>Всё <b>складывается, добавляется смещение.</b></p>
+        <p><b>Функция активации</b> изгибает результат и передаёт дальше.</p>
+      </div>
+      <div class="talk"><div><img src="../assets/jupanbot_E13.webp" alt=""><p><b>АбаБот</b>Умножить, сложить, изогнуть. Расчёт беру на себя.</p></div><div><img src="../assets/fruitfly_E13.webp" alt=""><p><b>Исследователь-дрозофила</b>Проверю, работает ли это при других значениях. Двигайте ползунки.</p></div></div>
+      <h3>Вход</h3>
+      <div class="row"><label>Вход 1</label><input type="range" data-n="x0" min="0" max="1" step="0.01"><output></output></div>
+      <div class="row"><label>Вход 2</label><input type="range" data-n="x1" min="0" max="1" step="0.01"><output></output></div>
+      <div class="row"><label>Вход 3</label><input type="range" data-n="x2" min="0" max="1" step="0.01"><output></output></div>
+      <h3>Веса и смещение</h3>
+      <div class="row"><label>Вес 1</label><input type="range" data-n="w0" min="-1" max="1" step="0.01"><output></output></div>
+      <div class="row"><label>Вес 2</label><input type="range" data-n="w1" min="-1" max="1" step="0.01"><output></output></div>
+      <div class="row"><label>Вес 3</label><input type="range" data-n="w2" min="-1" max="1" step="0.01"><output></output></div>
+      <div class="row"><label>Смещение</label><input type="range" data-n="b" min="-1" max="1" step="0.01"><output></output></div>
+      <div class="btns">
+        <button class="btn" data-act="sigmoid" aria-pressed="true">Сигмоида</button>
+        <button class="btn" data-act="relu" aria-pressed="false">ReLU</button>
+        <button class="btn" id="nReset">Вернуть исходные значения</button>
+      </div>
+      <h3>вычисление</h3>
+      <div class="sumbox" id="nSum"></div>
+      <p style="font-size:13px;color:var(--muted);margin-top:10px">Толщина линии — величина веса, синяя — положительный, красная — отрицательный.</p>
+    </section>
+
+    <section data-p="4" style="--acc:var(--green)">
+      <h2>④ Функции активации</h2>
+      <div class="three">
+        <p>Если сумму передавать без изменений, сколько слоёв ни складывай — получится только <b>прямая</b>.</p>
+        <p>Функция активации <b>изгибает</b> значения, так что сеть может учить кривые.</p>
+        <p>Можно выбрать одну из шестнадцати и сравнить форму и наклон.</p>
+      </div>
+      <div class="talk"><div><img src="../assets/fruitfly_E13.webp" alt=""><p><b>Исследователь-дрозофила</b>Зачем вообще изгибать? Разве нельзя просто складывать?</p></div><div><img src="../assets/doctor_E13.webp" alt=""><p><b>Доктор</b>Прямая, сколько её ни складывай, остаётся прямой. Чтобы учить кривые узоры, нужно изгибать.</p></div></div>
+      <div class="row"><label for="acZ">Входное значение x</label><input id="acZ" type="range" min="-4" max="4" step="0.01" value="0.439"><output id="acZO"></output></div>
+      <div class="btns"><button class="btn" id="acFromN">Подставить сумму нейрона ③</button></div>
+      <h3>Выбрать функцию для сравнения (16 видов)</h3>
+      <div class="row"><label for="acSel0">Слева</label><select id="acSel0" data-slot="0"></select><span></span></div>
+      <div class="row"><label for="acSel1">Справа</label><select id="acSel1" data-slot="1"></select><span></span></div>
+      <div class="btns"><button class="btn" id="acGrad" aria-pressed="true">Красная линия: показать наклон (производную)</button></div>
+      <div class="kv">
+        <div><span id="acN0"></span><b id="acR">0</b><span id="acG0"></span></div>
+        <div><span id="acN1"></span><b id="acS">0</b><span id="acG1"></span></div>
+      </div>
+      <p style="font-size:13.5px;margin-top:10px"><b style="color:#6fb1ff">Синяя линия</b> — сама функция, <b style="color:#ff6b5e">красная линия</b> — её наклон в точке. Жёлтая линия идёт вверх от входного x до кривой и поворачивает влево, показывая значение f(x). Обратный проход ⑤ при изменении весов умножает на это значение. Там, где наклон близок к нулю, сигнал на исправление почти не проходит.</p>
+      <h3>Особенности выбранной функции</h3>
+      <p id="acD0"></p>
+      <p id="acD1"></p>
+    </section>
+
+    <section data-p="5" style="--acc:var(--purple)">
+      <h2>⑤ Прямой и обратный проход</h2>
+      <div class="three">
+        <p>Эта маленькая сеть сейчас <b>действительно учится</b>.</p>
+        <p>Она предсказывает, измеряет ошибку, идёт назад и исправляет веса.</p>
+        <p>Повторяя эти четыре шага, потерю удаётся уменьшать.</p>
+      </div>
+      <div class="talk"><div><img src="../assets/sia_E13.webp" alt=""><p><b>Сия</b>Разницу между предсказанием и правильным ответом оцениваю я.</p></div><div><img src="../assets/moa_E01.webp" alt=""><p><b>Моа</b>Если доля верных ответов превысит 90%, я буду болеть за вас!</p></div></div>
+      <ol class="steps" id="flSteps">
+        <li><b>1 Прямой проход</b> · вход течёт вперёд, получаем предсказание ŷ</li>
+        <li><b>2 Расчёт потери</b> · измеряем разницу между предсказанием и ответом</li>
+        <li><b>3 Обратный проход</b> · выясняем, чей вес в этом виноват</li>
+        <li><b>4 Обновление весов</b> · немного исправляем так, чтобы потеря уменьшилась</li>
+      </ol>
+      <h3>Формула исправления весов</h3>
+      <div class="formula">новый w = w − α · ∂E/∂w</div>
+      <p style="margin-top:8px;font-size:14px"><b>E</b> — ошибка (разница между предсказанием и ответом), <b>∂E/∂w</b> — на сколько изменится ошибка при небольшом изменении этого веса, <b>α</b> — скорость обучения. Именно этот формулой описывается шаг шарика в секции ①.</p>
+      <div class="btns">
+        <button class="btn pri" id="flPlay">⏸ Пауза</button>
+        <button class="btn" id="flFast" aria-pressed="false">Быстрее</button>
+        <button class="btn" id="flReset">Сначала</button>
+      </div>
+      <div class="kv k4" style="grid-template-columns:repeat(3,1fr)">
+        <div><span>Цикл</span><b id="flN">0</b></div>
+        <div><span>Средняя потеря</span><b id="flL">0</b></div>
+        <div><span>Доля верных</span><b id="flA">0</b></div>
+      </div>
+      <h3>Изменение потери</h3>
+      <canvas id="lossplot" width="700" height="220" aria-label="График изменения потери по циклам"></canvas>
+      <p style="font-size:13px;color:var(--muted);margin-top:10px">Задача: по трём числам определить, превышает ли «вход 1 + вход 2» значение «вход 3» на 0.5 и более. Используются 32 примера. Чем ярче линия, тем больше вес; синий — положительный, красный — отрицательный.</p>
+      <h3>Подробнее</h3>
+      <p>Сколько данных берётся за один цикл (батч) и сколько раз проходят весь набор (эпохи) — рассказано в <a href="https://adminmrobo.github.io/fish_market_learning_epoch_etc/03_rate_batch_epoch.html" style="color:var(--acc)">главе 3 лаборатории Fish Market</a>.</p>
+    </section>
+  </aside>
+</main>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+(async function(){
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const stage=$('#stage'), canvas=$('#gl'), labelsEl=$('#labels');
+let T; try{ T=await import('three'); }catch(e){ $('#fail').style.display='flex'; return; }
+let lab=null; try{ const m=await import('../chars3d/lab3d.js'); lab=m.createLab3D(T,{outline:true,shadow:false}); }catch(e){ console.warn('lab3d',e); }
+let renderer;
+try{ renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true}); }
+catch(e){ $('#fail').style.display='flex'; return; }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+const scene=new T.Scene();
+const camera=new T.PerspectiveCamera(38,1,0.1,400);
+scene.add(new T.AmbientLight(0xffffff,2.2));
+const sun=new T.DirectionalLight(0xffffff,2.4); sun.position.set(8,20,12); scene.add(sun);
+const fill=new T.DirectionalLight(0x88aaff,0.9); fill.position.set(-12,8,-10); scene.add(fill);
+
+let G=scene; const groups=[null];
+function beginStation(){ G=new T.Group(); scene.add(G); groups.push(G); }
+const COL={pink:0xff8fc7,blue:0x6fb1ff,yellow:0xffd76a,green:0x7fe0a8,purple:0xb79cff,red:0xff6b5e};
+const CSS={1:'var(--pink)',2:'var(--blue)',3:'var(--yellow)',4:'var(--green)',5:'var(--purple)',6:'#ff7ab8'};
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+let active=0;
+
+/* ---------- labels ---------- */
+const labels=[];
+function label(html,pos,cls,st,anchor){
+  const el=document.createElement('div'); el.className='lb '+(cls||''); el.innerHTML=html;
+  if(st) el.style.setProperty('--c',CSS[st]);
+  labelsEl.appendChild(el);
+  const o={el,pos,key:/sym|sig/.test(cls||''),st:st||0,always:(cls||'').includes('title'),anchor:anchor||'c'}; labels.push(o); return o;
+}
+const tmp=new T.Vector3();
+function updateLabels(w,h){
+  for(const o of labels){
+    const show=o.always?active===0:(o.st===active||(o.st===6&&active===0&&W0>700&&o.key));
+    if(!show){ if(o.vis!==false){o.el.style.display='none';o.vis=false;} continue; }
+    tmp.copy(o.pos).project(camera);
+    if(tmp.z>1||tmp.z<-1){ if(o.vis!==false){o.el.style.display='none';o.vis=false;} continue; }
+    if(o.vis!==true){o.el.style.display='';o.vis=true;}
+    const x=(tmp.x*0.5+0.5)*w, y=(-tmp.y*0.5+0.5)*h;
+    const ax=o.anchor==='l'?'0':(o.anchor==='r'?'-100%':'-50%'); const ay=o.anchor==='b'?'-100%':'-50%';
+    o.el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate('+ax+','+ay+')';
+  }
+}
+
+/* ---------- helpers ---------- */
+const UP=V(0,1,0);
+function place(m,a,b,r){
+  const d=new T.Vector3().subVectors(b,a), len=d.length()||1e-6;
+  m.position.copy(a).addScaledVector(d,0.5); m.scale.set(r,len,r);
+  m.quaternion.setFromUnitVectors(UP,d.multiplyScalar(1/len));
+}
+const cylGeo=new T.CylinderGeometry(1,1,1,12,1,true);
+function tube(a,b,r,color,parent){
+  const m=new T.Mesh(cylGeo,new T.MeshStandardMaterial({color,roughness:0.5}));
+  place(m,a,b,r); (parent||G).add(m); return m;
+}
+function ball(p,r,color,emis,parent){
+  const m=new T.Mesh(new T.SphereGeometry(r,24,18),new T.MeshStandardMaterial({color,roughness:0.35,emissive:color,emissiveIntensity:emis==null?0.25:emis}));
+  m.position.copy(p); (parent||G).add(m); return m;
+}
+function line(pts,color,opacity,parent){
+  const g=new T.BufferGeometry().setFromPoints(pts);
+  const l=new T.Line(g,new T.LineBasicMaterial({color,transparent:opacity<1,opacity:opacity==null?1:opacity}));
+  (parent||G).add(l); return l;
+}
+const pulseGeo=new T.SphereGeometry(0.1,10,8);
+function pulse(color,parent){
+  const m=new T.Mesh(pulseGeo,new T.MeshBasicMaterial({color})); (parent||G).add(m); return m;
+}
+const slabs=[];
+function slab(st,cx,cz,w,d,color){
+  const m=new T.Mesh(new T.BoxGeometry(w,0.3,d),new T.MeshStandardMaterial({color:0x141d38,roughness:0.9}));
+  m.position.set(cx,-0.15,cz); m.userData.st=st; G.add(m); slabs.push(m);
+  const e=new T.LineSegments(new T.EdgesGeometry(m.geometry),new T.LineBasicMaterial({color}));
+  e.position.copy(m.position); G.add(e);
+}
+const UNIT=2.7, cast={};
+function putChar(id,key,st,pos,ry,pose,text){
+  const info=lab?lab.ROSTER.find(r=>r.key===key):{h:0.9};
+  const c=cast[id]={key,st,pos,ry,pose,expr:'E13',obj:null,grp:groups[st]};
+  c.bub=label(text||'',V(pos.x,info.h*UNIT+0.45,pos.z),'say',st,'b');
+  if(!lab) c.bub.el.style.visibility='hidden';
+  buildChar(id);
+}
+function buildChar(id){ const c=cast[id]; if(!lab)return;
+  if(c.obj){ c.grp.remove(c.obj); lab.dispose(c.obj); }
+  const o=lab.build(c.key,{unit:UNIT,pose:c.pose,expr:c.expr}); o.position.copy(c.pos); o.rotation.y=c.ry; c.grp.add(o); c.obj=o; }
+function act(id,pose,expr){ const c=cast[id]; if(!c)return; expr=expr||'E13';
+  if(expr!==c.expr){ c.expr=expr; c.pose=pose; buildChar(id); }
+  else if(pose!==c.pose){ c.pose=pose; if(c.obj)c.obj.userData.setPose(pose); } }
+function say(id,html){ const c=cast[id]; if(c&&c.said!==html){ c.said=html; c.bub.el.innerHTML=html; } }
+const fmt=(v,n)=>Number(v).toFixed(n==null?3:n);
+const sigmoid=x=>1/(1+Math.exp(-x));
+
+/* ================= ① 손실 지형 ================= */
+beginStation();
+const S1={cx:-9,cz:-8,k:2.4};
+slab(1,S1.cx,S1.cz,12,11,COL.pink);
+label('① Ландшафт потерь',V(S1.cx,0.5,S1.cz+5.5),'title',1);
+function Lf(a,b){
+  return 1.15-0.95*Math.exp(-((a-0.9)**2+(b-0.8)**2)/3.4)
+        -0.40*Math.exp(-((a+1.2)**2+(b-1.2)**2)/0.45)
+        +0.45*Math.exp(-((a+0.9)**2+(b+0.9)**2)/0.7);
+}
+function Lg(a,b){ const e=1e-4; return [(Lf(a+e,b)-Lf(a-e,b))/(2*e),(Lf(a,b+e)-Lf(a,b-e))/(2*e)]; }
+const hY=L=>0.5+L*2.7;
+const surfPos=(a,b,off)=>V(S1.cx+a*S1.k, hY(Lf(a,b))+(off||0), S1.cz+b*S1.k);
+const ramp=[[0x2b,0x6c,0xff],[0x29,0xd3,0xe6],[0x7b,0xe0,0x7f],[0xff,0xd8,0x4d],[0xff,0x5a,0x4d]];
+const _c=new T.Color();
+function rampCol(t){ t=Math.max(0,Math.min(0.9999,t))*4; const i=Math.floor(t),f=t-i,a=ramp[i],b=ramp[i+1];
+  _c.setRGB((a[0]+(b[0]-a[0])*f)/255,(a[1]+(b[1]-a[1])*f)/255,(a[2]+(b[2]-a[2])*f)/255,T.SRGBColorSpace); return [_c.r,_c.g,_c.b]; }
+
+let gmin={a:0,b:0,L:9}, lmax=0;
+for(let i=0;i<=80;i++)for(let j=0;j<=80;j++){ const a=-2+i/20,b=-2+j/20,l=Lf(a,b); if(l<gmin.L)gmin={a,b,L:l}; if(l>lmax)lmax=l; }
+let surfMesh;
+(function(){
+  const N=64, g=new T.PlaneGeometry(4*S1.k,4*S1.k,N,N); g.rotateX(-Math.PI/2);
+  const p=g.attributes.position, c=new Float32Array(p.count*3);
+  for(let i=0;i<p.count;i++){
+    const a=p.getX(i)/S1.k,b=p.getZ(i)/S1.k,l=Lf(a,b); p.setY(i,hY(l));
+    const rc=rampCol((l-gmin.L)/(lmax-gmin.L)); c[i*3]=rc[0];c[i*3+1]=rc[1];c[i*3+2]=rc[2];
+  }
+  g.setAttribute('color',new T.BufferAttribute(c,3)); g.computeVertexNormals();
+  surfMesh=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:0.55,metalness:0.05}));
+  surfMesh.position.set(S1.cx,0,S1.cz); G.add(surfMesh);
+  const pts=[];
+  for(let i=0;i<=16;i++){ const u=-2+i*0.25;
+    for(let j=0;j<48;j++){ const v0=-2+j/12,v1=-2+(j+1)/12;
+      pts.push(surfPos(u,v0,0.015),surfPos(u,v1,0.015),surfPos(v0,u,0.015),surfPos(v1,u,0.015)); } }
+  G.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.22})));
+  const ring=new T.Mesh(new T.TorusGeometry(0.42,0.045,8,40),new T.MeshBasicMaterial({color:0xffffff}));
+  ring.rotation.x=Math.PI/2; ring.position.copy(surfPos(gmin.a,gmin.b,0.06)); G.add(ring);
+  label('Самая низкая потеря',surfPos(gmin.a,gmin.b,-0.75),'note',1);
+  // 축
+  const o=V(S1.cx-5.2,0.05,S1.cz+5.2);
+  line([o,V(o.x+3,o.y,o.z)],COL.green,1); line([o,V(o.x,o.y,o.z-3)],COL.red,1); line([o,V(o.x,o.y+3,o.z)],COL.blue,1);
+  label('Вес 1',V(o.x+3.3,0.2,o.z),'',1,'l'); label('Вес 2',V(o.x,0.2,o.z-3.4),'',1); label('Потеря',V(o.x,3.4,o.z),'',1);
+})();
+const gd={a:-0.5,b:-1.5,sa:-0.5,sb:-1.5,n:0,play:false,t:0,lr:0.4,done:false};
+const gdBall=ball(V(0,0,0),0.24,0xff3b30,0.5);
+const TR=600, trArr=new Float32Array(TR*3), trGeo=new T.BufferGeometry();
+trGeo.setAttribute('position',new T.BufferAttribute(trArr,3));
+G.add(new T.Line(trGeo,new T.LineBasicMaterial({color:0x111111})));
+G.add(new T.Points(trGeo,new T.PointsMaterial({color:0x111111,size:6,sizeAttenuation:false})));
+const gdLab=label('',V(0,0,0),'big',1);
+function gdPush(){ if(gd.n>=TR)return; const p=surfPos(gd.a,gd.b,0.08); trArr.set([p.x,p.y,p.z],gd.n*3); trGeo.setDrawRange(0,gd.n+1); trGeo.attributes.position.needsUpdate=true; }
+putChar('haru','haru',1,V(S1.cx+5.25,0,S1.cz+4.9),-0.55,'explain','Давайте покатим шарик. Нажмите <b>▶ Катить</b>.');
+function gdShow(){
+  const l=Lf(gd.a,gd.b); gdBall.position.copy(surfPos(gd.a,gd.b,0.24));
+  gdLab.pos.copy(gdBall.position).y+=0.8; gdLab.el.textContent='Потеря '+fmt(l);
+  $('#gdN').textContent=gd.n; $('#gdA').textContent=fmt(gd.a,2); $('#gdB').textContent=fmt(gd.b,2); $('#gdL').textContent=fmt(l);
+}
+function gdStart(a,b){ act('haru','explain'); say('haru','Поехали! Шарик катится по самому крутому склону под ногами.'); gd.a=gd.sa=a; gd.b=gd.sb=b; gd.n=0; gd.done=false; $('#gdS').textContent=''; gdPush(); gdShow(); }
+function gdStep(){
+  if(gd.done)return;
+  const g=Lg(gd.a,gd.b), mag=Math.hypot(g[0],g[1]);
+  if(mag<0.004||gd.n>=TR-1){
+    gd.done=true; gdPlay(false);
+    const l=Lf(gd.a,gd.b);
+    if(gd.n>=TR-1){ act('haru','think','E04'); say('haru','Шаги слишком большие, и шарик не может осесть. Может, уменьшим скорость обучения?'); }
+    else if(l>gmin.L+0.06){ act('haru','think','E04'); say('haru','Ой, он застрял в <b>маленькой ямке</b>. Это не самое низкое место…'); }
+    else { act('haru','cheer','E01'); say('haru','Пришли! '+gd.n+'шагов — и мы нашли <b>самую низкую потерю</b>.'); }
+    $('#gdS').textContent = gd.n>=TR-1 ? 'Достигнут лимит шагов. Скорость обучения слишком велика, шарик не может осесть.'
+      : (l>gmin.L+0.06 ? 'Остановка · шарик застрял в маленькой ямке, а не в самом низу (локальный минимум).' : 'Пришли · нашли самую низкую потерю.');
+    return;
+  }
+  gd.a=Math.max(-2,Math.min(2,gd.a-gd.lr*g[0])); gd.b=Math.max(-2,Math.min(2,gd.b-gd.lr*g[1])); gd.n++;
+  gdPush(); gdShow();
+}
+function gdPlay(on){ gd.play=on; $('#gdPlay').textContent=on?'⏸ Пауза':'▶ Катить'; }
+$('#gdPlay').onclick=()=>{ if(gd.done) gdStart(gd.sa,gd.sb); gdPlay(!gd.play); };
+$('#gdStep').onclick=()=>{ gdPlay(false); gdStep(); };
+$('#gdReset').onclick=()=>{ gdPlay(false); gdStart(gd.sa,gd.sb); };
+$('#gdLr').oninput=e=>{ gd.lr=+e.target.value; $('#gdLrO').textContent=fmt(gd.lr,2); };
+$$('[data-start]').forEach(b=>b.onclick=()=>{
+  const v=b.dataset.start; let a,c;
+  if(v==='r'){ a=Math.random()*3.6-1.8; c=Math.random()*3.6-1.8; } else { [a,c]=v.split(',').map(Number); }
+  gdStart(a,c); gdPlay(true);
+});
+gdStart(gd.a,gd.b); say('haru','Давайте покатим шарик. Нажмите <b>▶ Катить</b>.');
+
+/* ================= ② 신경망 ================= */
+beginStation();
+const S2={cx:9,cz:-8};
+slab(2,S2.cx,S2.cz,12,11,COL.blue);
+label('② Нейросеть',V(S2.cx,0.5,S2.cz+5.5),'title',2);
+function buildNet(cx,cz,sizes,dx,dy,cy,colors,st){
+  const nodes=sizes.map((n,l)=>{ const arr=[]; for(let j=0;j<n;j++){
+    const z=(l>0&&l<sizes.length-1)?((j%2?1:-1)*0.75):0;
+    arr.push(V(cx+(l-(sizes.length-1)/2)*dx, cy+((n-1)/2-j)*dy, cz+z)); } return arr; });
+  nodes.forEach((arr,l)=>arr.forEach((p,j)=>ball(p,0.3,typeof colors[l]==='number'?colors[l]:colors[l][j],0.3)));
+  const edges=[];
+  for(let l=0;l<sizes.length-1;l++)for(let i=0;i<sizes[l];i++)for(let j=0;j<sizes[l+1];j++)edges.push({l,i,j,a:nodes[l][i],b:nodes[l+1][j]});
+  const Ls=sizes.length, hm=Math.max(...sizes.slice(1,Ls-1));
+  const bx0=nodes[1][0].x-0.85, bx1=nodes[Ls-2][0].x+0.85, bh=(hm-1)*dy+1.5;
+  const bg=new T.BoxGeometry(bx1-bx0,bh,2.7);
+  const bm=new T.Mesh(bg,new T.MeshBasicMaterial({color:0x4f8dff,transparent:true,opacity:0.13,depthWrite:false}));
+  bm.position.set((bx0+bx1)/2,cy,cz); G.add(bm);
+  const be=new T.LineSegments(new T.EdgesGeometry(bg),new T.LineBasicMaterial({color:0x9cc2ff})); be.position.copy(bm.position); G.add(be);
+  return {nodes,edges,sizes,top:cy+bh/2};
+}
+const net2=buildNet(S2.cx,S2.cz,[4,5,4,5,2],2.1,1.05,3.5,[COL.green,0x3f7bff,0x3f7bff,0x3f7bff,[0xff4d4d,COL.pink]],2);
+(function(){
+  const pts=[]; net2.edges.forEach(e=>pts.push(e.a,e.b));
+  G.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0x9db8ff,transparent:true,opacity:0.3})));
+  const x0=net2.nodes[0][0].x, x4=net2.nodes[4][0].x;
+  label('Входной слой Input Layer<br>признаки',V(x0,6.3,S2.cz),'stage ctr',2); label('Скрытый слой Hidden Layer · учится сложным закономерностям',V(S2.cx,net2.top+0.55,S2.cz),'stage',2); label('Выходной слой Output Layer<br>предсказание',V(x4,5.3,S2.cz),'stage ctr',2);
+  net2.nodes[0].forEach((p,j)=>label('Вход '+(j+1),V(p.x-0.55,p.y,p.z),'note',2,'r'));
+  net2.nodes[4].forEach((p,j)=>label('Выход '+(j+1),V(p.x+0.55,p.y,p.z),'note',2,'l'));
+  $('#nnN').textContent=net2.sizes.reduce((a,b)=>a+b,0); $('#nnE').textContent=net2.edges.length;
+})();
+putChar('doctor','doctor',2,V(S2.cx-4.9,0,S2.cz+4.6),0.45,'explain','Один шарик — <b>нейрон</b>, одна линия — <b>вес</b>.');
+const p2=[]; for(let i=0;i<30;i++){ p2.push({m:pulse(0xffffff),l:0,i:0,j:0,t:Math.random(),sp:0.7+Math.random()*0.6}); }
+function p2Next(p,fresh){
+  if(fresh||p.l>=net2.sizes.length-2){ p.l=0; p.i=Math.floor(Math.random()*net2.sizes[0]); } else { p.l++; p.i=p.j; }
+  p.j=Math.floor(Math.random()*net2.sizes[p.l+1]);
+}
+p2.forEach(p=>{ p2Next(p,true); p.l=Math.floor(Math.random()*4); p.i=Math.floor(Math.random()*net2.sizes[p.l]); p.j=Math.floor(Math.random()*net2.sizes[p.l+1]); });
+
+/* ================= ③ 뉴런 하나 ================= */
+beginStation();
+const S3={cx:0,cz:3,y:[5.0,3.2,1.4]};
+slab(3,S3.cx,S3.cz,30,7,COL.yellow);
+label('③ Что делает один нейрон',V(0,0.5,S3.cz+3.5),'title',3);
+const N0={x:[0.2,0.5,0.43],w:[0.4,0.26,0.3],b:0.1,act:'sigmoid'};
+const nu=JSON.parse(JSON.stringify(N0));
+const X={inp:-11,box:-1.5,act:3.6,out:7.2,nxt:11};
+[['2. Умножить на веса',X.inp],['3. Сложить и добавить смещение',-6.2],['4. Функция активации',X.box],['5. Выход',X.act],['1. Вход',(X.out+X.nxt)/2]]
+  .forEach(a=>label(a[0],V(a[1],6.7,S3.cz),'stage',3));
+const nIn=S3.y.map(y=>ball(V(X.inp,y,S3.cz),0.5,0xa855f7,0.3));
+const nInLab=S3.y.map(y=>label('',V(X.inp,y+0.95,S3.cz),'num',3));
+const boxC=V(X.box,3.2,S3.cz);
+(function(){
+  const g=new T.BoxGeometry(2.6,3.6,1.4);
+  const m=new T.Mesh(g,new T.MeshStandardMaterial({color:0x1b3a8a,transparent:true,opacity:0.45,roughness:0.3}));
+  m.position.copy(boxC); G.add(m);
+  const e=new T.LineSegments(new T.EdgesGeometry(g),new T.LineBasicMaterial({color:0x6fb1ff})); e.position.copy(boxC); G.add(e);
+  // 활성화 판
+  const pg=new T.PlaneGeometry(2.6,2.6);
+  const pm=new T.Mesh(pg,new T.MeshStandardMaterial({color:0x10204a,side:T.DoubleSide,transparent:true,opacity:0.8}));
+  pm.position.set(X.act,3.2,S3.cz); G.add(pm);
+  const pe=new T.LineSegments(new T.EdgesGeometry(pg),new T.LineBasicMaterial({color:0x6fb1ff})); pe.position.copy(pm.position); G.add(pe);
+  line([V(X.act-1.1,2.3,S3.cz+0.02),V(X.act+1.1,2.3,S3.cz+0.02)],0xffffff,0.6);
+  line([V(X.act,2.1,S3.cz+0.02),V(X.act,4.3,S3.cz+0.02)],0xffffff,0.6);
+  tube(V(X.box+1.3,3.2,S3.cz),V(X.act-1.3,3.2,S3.cz),0.06,0x6fb1ff);
+  tube(V(X.act+1.3,3.2,S3.cz),V(X.out-0.6,3.2,S3.cz),0.06,0x6fb1ff);
+})();
+const nTubes=S3.y.map(y=>tube(V(X.inp+0.5,y,S3.cz),V(X.box-1.3,3.2+(y-3.2)*0.45,S3.cz),0.08,0x6fb1ff));
+const nWLab=S3.y.map(y=>label('',V(-6.2,3.2+(y-3.2)*0.72+0.55,S3.cz),'num wl',3));
+const biasBox=new T.Mesh(new T.BoxGeometry(1.5,0.6,0.9),new T.MeshStandardMaterial({color:0x1d4ed8,emissive:0x1d4ed8,emissiveIntensity:0.3}));
+biasBox.position.set(X.box,0.55,S3.cz); G.add(biasBox);
+const nBTube=tube(V(X.box,0.85,S3.cz),V(X.box,1.4,S3.cz),0.08,0x6fb1ff);
+const nBLab=label('',V(X.box+1.0,0.55,S3.cz),'num',3,'l');
+const nSumLab=label('',V(X.box,3.2,S3.cz+0.8),'big',3); nSumLab.el.style.setProperty('--c','var(--yellow)');
+const nOut=ball(V(X.out,3.2,S3.cz),0.6,0xff5cc8,0.4);
+const nOutLab=label('',V(X.out,4.35,S3.cz),'big',3); nOutLab.el.style.setProperty('--c','var(--pink)');
+const nNext=S3.y.map(y=>{ const b=ball(V(X.nxt,y,S3.cz),0.5,0xff5cc8,0.3); tube(V(X.out+0.6,3.2,S3.cz),V(X.nxt-0.55,y,S3.cz),0.05,0x6fb1ff); return b; });
+label('В следующий слой',V(X.nxt,0.5,S3.cz),'note',3);
+const actGeo=new T.BufferGeometry(); actGeo.setAttribute('position',new T.BufferAttribute(new Float32Array(61*3),3));
+G.add(new T.Line(actGeo,new T.LineBasicMaterial({color:0x4fd1ff})));
+const actDot=ball(V(0,0,0),0.11,0xffd76a,0.9);
+const nPulses=[]; for(let k=0;k<3;k++)for(let q=0;q<2;q++)nPulses.push({m:pulse(0xffffff),seg:k,off:q/2});
+for(let q=0;q<2;q++)nPulses.push({m:pulse(0xffd76a),seg:3,off:q/2});
+for(let k=0;k<3;k++)nPulses.push({m:pulse(0xff9bd8),seg:4+k,off:0.3});
+const nSeg=[]; S3.y.forEach(y=>nSeg.push([V(X.inp+0.5,y,S3.cz),V(X.box-1.3,3.2+(y-3.2)*0.45,S3.cz)]));
+nSeg.push([V(X.box+1.3,3.2,S3.cz),V(X.out-0.6,3.2,S3.cz)]);
+S3.y.forEach(y=>nSeg.push([V(X.out+0.6,3.2,S3.cz),V(X.nxt-0.55,y,S3.cz)]));
+const actF=(a,x)=>a==='relu'?Math.max(0,x):sigmoid(x);
+function nCalc(){ const pr=nu.x.map((x,i)=>x*nu.w[i]); const z=pr[0]+pr[1]+pr[2]+nu.b; return {pr,z,o:actF(nu.act,z)}; }
+putChar('jupan','jupanbot',3,V(13.5,0,S3.cz+2.3),-0.6,'hold','');
+function nRender(){
+  const r=nCalc();
+  say('jupan','Сумма <b>'+fmt(r.z)+'</b>, после изгиба <b>'+fmt(r.o)+'</b>. Расчёт окончен.');
+  $$('[data-n]').forEach(inp=>{ const k=inp.dataset.n; const v=k==='b'?nu.b:nu[k[0]][+k[1]]; inp.value=v; inp.nextElementSibling.textContent=fmt(v,2); });
+  $$('[data-act]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.act===nu.act));
+  for(let i=0;i<3;i++){
+    nInLab[i].el.textContent=fmt(nu.x[i],2);
+    nIn[i].scale.setScalar(0.7+nu.x[i]*0.6);
+    nWLab[i].el.textContent='× '+fmt(nu.w[i],2)+' = '+fmt(r.pr[i]);
+    const t=nTubes[i], y=S3.y[i];
+    place(t,V(X.inp+0.5,y,S3.cz),V(X.box-1.3,3.2+(y-3.2)*0.45,S3.cz),0.03+0.16*Math.abs(nu.w[i]));
+    t.material.color.setHex(nu.w[i]>=0?0x6fb1ff:0xff6b5e);
+  }
+  nBLab.el.textContent='Смещение = '+fmt(nu.b,2);
+  nBTube.material.color.setHex(nu.b>=0?0x6fb1ff:0xff6b5e);
+  nSumLab.el.textContent='Сумма '+fmt(r.z);
+  nOutLab.el.textContent='= '+fmt(r.o);
+  const oc=Math.max(0,Math.min(1,r.o));
+  nOut.scale.setScalar(0.6+oc*0.8); nOut.material.emissiveIntensity=0.1+oc*0.9;
+  nNext.forEach(b=>b.material.emissiveIntensity=0.1+oc*0.7);
+  // 판 위의 곡선
+  const p=actGeo.attributes.position, relu=nu.act==='relu';
+  for(let i=0;i<=60;i++){ const x=-6+i*0.2, f=relu?Math.max(0,x)/6:sigmoid(x);
+    p.setXYZ(i,X.act+x/6*1.1,2.3+f*1.9,S3.cz+0.03); }
+  p.needsUpdate=true;
+  const zc=Math.max(-6,Math.min(6,r.z)), fz=relu?Math.max(0,zc)/6:sigmoid(zc);
+  actDot.position.set(X.act+zc/6*1.1,2.3+fz*1.9,S3.cz+0.05);
+  $('#nSum').innerHTML=
+    r.pr.map((v,i)=>'<span>Вход '+(i+1)+' × вес '+(i+1)+'</span><b>'+fmt(v)+'</b>').join('')+
+    '<span>Смещение</span><b>'+(nu.b>=0?'+ ':'− ')+fmt(Math.abs(nu.b))+'</b>'+
+    '<span class="tot">Сумма</span><b class="tot">'+fmt(r.z)+'</b>'+
+    '<span class="out">'+(nu.act==='relu'?'ReLU':'Сигмоида')+' → выход</span><b class="out">'+fmt(r.o)+'</b>';
+}
+$$('[data-n]').forEach(inp=>inp.oninput=()=>{ const k=inp.dataset.n,v=+inp.value; if(k==='b')nu.b=v; else nu[k[0]][+k[1]]=v; nRender(); });
+$$('[data-act]').forEach(b=>b.onclick=()=>{ nu.act=b.dataset.act; nRender(); });
+$('#nReset').onclick=()=>{ Object.assign(nu,JSON.parse(JSON.stringify(N0))); nRender(); };
+nRender();
+
+/* ================= ④ 활성화 함수 ================= */
+beginStation();
+const S4={cx:-9,cz:13,y0:1.5,sx:0.63,d:1.6,H:3.6,R:4};
+slab(4,S4.cx,S4.cz,12,11,COL.green);
+label('④ Функции активации',V(S4.cx,0.5,S4.cz+5.5),'title',4);
+function erf(x){ const t=1/(1+0.3275911*Math.abs(x)), y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x); return x>=0?y:-y; }
+const SMZ=(()=>{ let z=0; for(let i=0;i<=80;i++)z+=Math.exp(-4+i*0.1); return z; })();
+const AF={
+  relu:{n:'ReLU',fm:'max(0, x)',f:x=>Math.max(0,x),d:'Обнуляет отрицательные значения и пропускает положительные. Легка в расчёте, чаще всего используется в скрытых слоях. Наклон при отрицательных значениях равен нулю.'},
+  sigmoid:{n:'Сигмоида',fm:'1/(1+e<sup>−x</sup>)',f:sigmoid,d:'Сжимает любое значение в промежуток от 0 до 1. Удобна, когда результат читается как вероятность — обычно в выходном слое. На концах наклон близок к нулю.'},
+  tanh:{n:'tanh',fm:'tanh(x)',f:Math.tanh,d:'Сжимает в промежуток от −1 до 1. Симметрична относительно нуля, а в центре наклон больше, чем у сигмоиды (до 1).'},
+  lrelu:{n:'Leaky ReLU (lrelu)',fm:'x (x&gt;0) · 0.3x (x≤0)',f:x=>x>0?x:0.3*x,d:'Не обнуляет отрицательные значения полностью, а пропускает их немного (здесь в 0.3 раза). Уменьшает риск, что нейрон при отрицательном входе «выключится» насовсем.'},
+  elu:{n:'ELU',fm:'x (x&gt;0) · eˣ−1 (x≤0)',f:x=>x>0?x:Math.exp(x)-1,d:'Ниже нуля отрицательная ветвь плавно опускается до −1. Излом мягкий.'},
+  selu:{n:'SELU',fm:'λ·x (x&gt;0) · λα(eˣ−1) (x≤0)',f:x=>1.0507*(x>0?x:1.67326*(Math.exp(x)-1)),d:'ELU, умноженная на фиксированные коэффициенты (λ≈1.05, α≈1.67). Эти числа подобраны так, чтобы величина сигнала оставалась стабильной при прохождении через слои.'},
+  gelu:{n:'GELU',fm:'x · Φ(x)',f:x=>x*0.5*(1+erf(x/Math.SQRT2)),d:'Сглаженный ReLU: около нуля немного уходит вниз, а потом поднимается. Часто используется в языковых моделях на основе трансформеров.'},
+  swish:{n:'Swish',fm:'x · сигмоида(x)',f:x=>x*sigmoid(x),d:'Похожа на GELU: ниже нуля немного опускается и поднимается — мягкая кривая.'},
+  softplus:{n:'Softplus',fm:'ln(1+eˣ)',f:x=>Math.log(1+Math.exp(x)),d:'ReLU с закруглённым изломом. Наклон такой же, как у сигмоиды.'},
+  softsign:{n:'Softsign',fm:'x / (1+|x|)',f:x=>x/(1+Math.abs(x)),d:'Как tanh, сжимает в промежуток от −1 до 1, но к концам приближается медленнее.'},
+  hard_sigmoid:{n:'Hard sigmoid',fm:'0.2x+0.5 с обрезкой до 0–1',f:x=>Math.max(0,Math.min(1,0.2*x+0.5)),d:'Сигмоида, приближённая тремя отрезками прямой. Вычисляется дёшево, поэтому используется в маленьких устройствах.'},
+  trelu:{n:'Thresholded ReLU (trelu)',fm:'x (x&gt;1) · 0 (x≤1)',f:x=>x>1?x:0,d:'Пропускает, только если значение превышает порог (здесь 1) — это ReLU с порогом.'},
+  exp:{n:'exp',fm:'eˣ',f:Math.exp,d:'Показательная функция: значение быстро растёт, а наклон равен самой функции.'},
+  softmax:{n:'Softmax',fm:'eˣ / (сумма всех eˣ)',f:x=>Math.exp(x)/SMZ,d:'Принимает <b>сразу несколько значений</b> и делит их так, чтобы сумма была равна 1. Здесь на вход подаётся 81 точка от −4 до 4 одновременно, поэтому значения очень малы. Используется в выходном слое, когда выбирается один из нескольких вариантов.'},
+  linear:{n:'linear',fm:'x',f:x=>x,d:'Ничего не изгибает. Наклон везде равен 1. Используется в выходном слое, когда предсказывается число напрямую.'},
+  none:{n:'none',fm:'x',f:x=>x,d:'Случай без функции активации, эквивалентен linear. Если такие слои только складывать, вся сеть окажется эквивалентна одной прямой.'}
+};
+const dF=(f,x)=>(f(x+1e-3)-f(x-1e-3))/2e-3;
+const NR=160, zp=S4.cz+0.4, PW=S4.R*S4.sx; let acGrad=true;
+const shortN=v=>{ const a=Math.abs(v); if(a<1e-9)return '0'; return (a>=10?v.toFixed(0):a>=1?v.toFixed(1):a>=0.1?v.toFixed(2):v.toFixed(3)).replace(/\.?0+$/,''); };
+const niceStep=r=>{ const p=Math.pow(10,Math.floor(Math.log10(r))), m=r/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; };
+function strip(){ const g=new T.BufferGeometry(), ix=[]; g.setAttribute('position',new T.BufferAttribute(new Float32Array((NR+1)*6),3));
+  for(let i=0;i<NR;i++){ const k=i*2; ix.push(k,k+1,k+2,k+1,k+3,k+2); } g.setIndex(ix); return g; }
+function setStrip(g,pts,w,z){ const p=g.attributes.position;
+  for(let i=0;i<pts.length;i++){ const a=pts[Math.max(0,i-1)], b=pts[Math.min(pts.length-1,i+1)];
+    let dx=b[0]-a[0], dy=b[1]-a[1]; const l=Math.hypot(dx,dy)||1; dx/=l; dy/=l;
+    p.setXYZ(i*2,pts[i][0]-dy*w/2,pts[i][1]+dx*w/2,z); p.setXYZ(i*2+1,pts[i][0]+dy*w/2,pts[i][1]-dx*w/2,z); }
+  p.needsUpdate=true; g.computeBoundingSphere(); }
+function mkSlot(cx,key,idx){
+  const s={cx,key,idx,g:strip(),gg:strip(),ticks:[]};
+  const pg=new T.PlaneGeometry(PW*2+0.5,S4.H+0.7);
+  const pm=new T.Mesh(pg,new T.MeshStandardMaterial({color:0x0e1836,side:T.DoubleSide,roughness:0.9})); pm.position.set(cx,S4.y0+S4.H/2,zp); G.add(pm);
+  const pe=new T.LineSegments(new T.EdgesGeometry(pg),new T.LineBasicMaterial({color:0x7fe0a8})); pe.position.copy(pm.position); G.add(pe);
+  const vg=[]; for(let k=-S4.R;k<=S4.R;k++) vg.push(V(cx+k*S4.sx,S4.y0,zp+0.01),V(cx+k*S4.sx,S4.y0+S4.H,zp+0.01));
+  G.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(vg),new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.14})));
+  s.hg=new T.LineSegments(new T.BufferGeometry().setFromPoints(new Array(20).fill(0).map(()=>V(0,0,0))),new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.14})); G.add(s.hg);
+  line([V(cx,S4.y0,zp+0.02),V(cx,S4.y0+S4.H,zp+0.02)],0xffffff,0.7);
+  s.hax=line([V(0,0,0),V(0,0,0)],0xffffff,0.7);
+  G.add(new T.Mesh(s.g,new T.MeshBasicMaterial({color:0x4f9dff,side:T.DoubleSide})));
+  s.gm=new T.Mesh(s.gg,new T.MeshBasicMaterial({color:0xff4b3e,side:T.DoubleSide})); G.add(s.gm);
+  for(let k=0;k<10;k++) s.ticks.push(label('',V(cx-PW-0.35,0,zp),'note',4,'r'));
+  [-4,-2,0,2,4].forEach(k=>label(String(k).replace('-','−'),V(cx+k*S4.sx,S4.y0-0.3,zp),'note',4));
+  s.head=label('',V(cx,S4.y0+S4.H+0.85,zp),'stage',4);
+  s.dot=ball(V(0,0,0),0.13,0xffd76a,0.9); s.edot=ball(V(0,0,0),0.1,0xffd76a,0.9); s.gdot=ball(V(0,0,0),0.1,0xff4b3e,0.9);
+  s.path=line([V(0,0,0),V(0,0,0),V(0,0,0)],0xffd76a,1);
+  s.lab=label('',V(0,0,0),'big',4,'l'); s.xlab=label('',V(0,0,0),'num',4);
+  return s;
+}
+function fillSlot(s){
+  const d=AF[s.key]; let lo=0, hi=0; const fv=[], gv=[];
+  for(let i=0;i<=NR;i++){ const x=-S4.R+2*S4.R*i/NR, a=d.f(x), b=dF(d.f,x); fv.push(a); gv.push(b);
+    lo=Math.min(lo,a); hi=Math.max(hi,a); if(acGrad){ lo=Math.min(lo,b); hi=Math.max(hi,b); } }
+  if(hi-lo<1e-9) hi=lo+1;
+  s.sy=S4.H/(hi-lo); s.base=S4.y0-lo*s.sy;
+  const X=i=>s.cx+(-S4.R+2*S4.R*i/NR)*S4.sx;
+  setStrip(s.g,fv.map((v,i)=>[X(i),s.base+v*s.sy]),0.09,zp+0.05);
+  setStrip(s.gg,gv.map((v,i)=>[X(i),s.base+v*s.sy]),0.06,zp+0.04);
+  s.gm.visible=acGrad; s.gdot.visible=acGrad;
+  s.hax.geometry.setFromPoints([V(s.cx-PW,s.base,zp+0.02),V(s.cx+PW,s.base,zp+0.02)]);
+  const st=niceStep((hi-lo)/4), hp=s.hg.geometry.attributes.position; let n=0;
+  for(let t=Math.ceil(lo/st-1e-9)*st; t<=hi+1e-9&&n<10; t+=st, n++){ const y=s.base+t*s.sy;
+    hp.setXYZ(n*2,s.cx-PW,y,zp+0.01); hp.setXYZ(n*2+1,s.cx+PW,y,zp+0.01); s.ticks[n].pos.y=y; s.ticks[n].el.textContent=shortN(t).replace('-','−'); }
+  for(let k=n;k<10;k++){ hp.setXYZ(k*2,0,-50,0); hp.setXYZ(k*2+1,0,-50,0); s.ticks[k].el.textContent=''; }
+  hp.needsUpdate=true; s.hg.geometry.computeBoundingSphere();
+  s.head.el.innerHTML=d.n+' · '+d.fm;
+  $('#acN'+s.idx).innerHTML=d.n+' · '+d.fm; $('#acD'+s.idx).innerHTML='<b>'+d.n+'</b> — '+d.d;
+  $('#acSel'+s.idx).value=s.key;
+}
+const slots=[mkSlot(S4.cx-2.95,'relu',0),mkSlot(S4.cx+2.95,'sigmoid',1)];
+[0,1].forEach(k=>{ const sel=$('#acSel'+k); sel.innerHTML=Object.keys(AF).map(key=>'<option value="'+key+'">'+AF[key].n+'</option>').join('');
+  sel.onchange=()=>{ slots[k].key=sel.value; fillSlot(slots[k]); acRender(); }; });
+let acZ=0.439;
+putChar('fly','fruitfly',4,V(S4.cx+5.3,0,S4.cz+4.9),-0.55,'think','');
+function acRender(){
+  $('#acZ').value=acZ; $('#acZO').textContent=fmt(acZ,2);
+  const v=slots.map(s=>{ const d=AF[s.key], val=d.f(acZ), gr=dF(d.f,acZ), x=s.cx+acZ*S4.sx, y=s.base+val*s.sy, z=zp+0.08;
+    s.dot.position.set(x,y,z); s.edot.position.set(s.cx-PW,y,z); s.gdot.position.set(x,s.base+gr*s.sy,z);
+    s.path.geometry.setFromPoints([V(x,s.base,z),V(x,y,z),V(s.cx-PW,y,z)]);
+    s.lab.pos.set(s.cx-PW+(acZ>-2?0.12:2.0),y+0.38,z); s.lab.el.textContent='f(x) = '+fmt(val);
+    s.xlab.pos.set(x,s.base+(val>=0?-0.3:0.3),z); s.xlab.el.textContent='x = '+fmt(acZ,2);
+    $('#acG'+s.idx).textContent='Наклон '+fmt(gr); return [val,gr]; });
+  $('#acR').textContent=fmt(v[0][0]); $('#acS').textContent=fmt(v[1][0]);
+  const n0=AF[slots[0].key].n, n1=AF[slots[1].key].n;
+  const t='x = '+fmt(acZ,2)+'при подстановке '+n0+'даёт <b>'+fmt(v[0][0],2)+'</b>, '+n1+'даёт <b>'+fmt(v[1][0],2)+'</b>.';
+  const flat=acGrad&&(Math.abs(v[0][1])<0.02||Math.abs(v[1][1])<0.02);
+  if(flat){ act('fly','think','E04'); say('fly',t+' В области, где наклон близок к <b>нулю</b>, сигнал на исправление почти не проходит.'); }
+  else { act('fly','think'); say('fly',t); }
+}
+$('#acGrad').onclick=e=>{ acGrad=!acGrad; e.target.setAttribute('aria-pressed',acGrad); slots.forEach(fillSlot); acRender(); };
+$('#acZ').oninput=e=>{ acZ=+e.target.value; acRender(); };
+$('#acFromN').onclick=()=>{ acZ=Math.max(-S4.R,Math.min(S4.R,nCalc().z)); acRender(); };
+slots.forEach(fillSlot); acRender();
+
+/* ================= ⑤ 학습 한 바퀴 ================= */
+beginStation();
+const S5={cx:9,cz:13};
+slab(5,S5.cx,S5.cz,12,11,COL.purple);
+label('⑤ Один цикл обучения',V(S5.cx,0.5,S5.cz+5.5),'title',5);
+const net5=buildNet(S5.cx,S5.cz,[3,4,4,1],2.7,1.25,3.4,[0xa855f7,0x3f7bff,0x3f7bff,0xff5cc8],5);
+const e5Geo=new T.BufferGeometry();
+(function(){ const pts=[]; net5.edges.forEach(e=>pts.push(e.a,e.b)); e5Geo.setFromPoints(pts);
+  e5Geo.setAttribute('color',new T.BufferAttribute(new Float32Array(net5.edges.length*6),3));
+  G.add(new T.LineSegments(e5Geo,new T.LineBasicMaterial({vertexColors:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false})));
+})();
+const fl5In=net5.nodes[0].map(p=>label('',V(p.x-0.6,p.y,p.z),'num',5,'r'));
+const fl5Out=label('',V(net5.nodes[3][0].x,net5.nodes[3][0].y+1.0,S5.cz),'big',5); fl5Out.el.style.setProperty('--c','var(--pink)');
+const fl5Y=label('',V(net5.nodes[3][0].x,net5.nodes[3][0].y-1.0,S5.cz),'num',5);
+const fl5Ph=label('',V(S5.cx,net5.top+1.5,S5.cz),'big',5); fl5Ph.el.style.setProperty('--c','var(--purple)');
+label('Скрытый слой Hidden Layer',V(S5.cx,net5.top+0.5,S5.cz),'stage',5);
+label('Входной слой',V(net5.nodes[0][0].x,5.5,S5.cz),'stage',5); label('Выходной слой',V(net5.nodes[3][0].x,5.5,S5.cz),'stage',5);
+const bpMat=new T.PointsMaterial({color:0xffa94d,size:6,sizeAttenuation:false,transparent:true,opacity:0.3});
+(function(){ const a=V(net5.nodes[3][0].x,net5.nodes[3][0].y-0.5,S5.cz+1.6), c=V(S5.cx,-0.9,S5.cz+1.6), b=V(net5.nodes[0][0].x+1.2,1.0,S5.cz+1.6);
+  const pts=new T.QuadraticBezierCurve3(a,c,b).getPoints(34); G.add(new T.Points(new T.BufferGeometry().setFromPoints(pts),bpMat));
+  const hd=new T.Mesh(new T.ConeGeometry(0.2,0.5,10),new T.MeshBasicMaterial({color:0xffa94d})); hd.position.copy(b);
+  hd.quaternion.setFromUnitVectors(UP,new T.Vector3().subVectors(b,pts[32]).normalize()); G.add(hd);
+  label('← Обратный проход Backpropagation',V(S5.cx,0.75,S5.cz+1.6),'note',5); label('Прямой проход Forward →',V(S5.cx,net5.top-0.35,S5.cz+1.4),'note',5);
+})();
+
+const p5=net5.edges.map(()=>pulse(0xffffff)); p5.forEach(m=>m.visible=false);
+putChar('sia','sia',5,V(S5.cx-4.3,0,S5.cz+4.6),0.4,'idle','Определяем разницу между предсказанием и правильным ответом.');
+putChar('moa','moa',5,V(S5.cx+4.3,0,S5.cz+4.6),-0.4,'idle','');
+// 데이터와 작은 신경망
+let seed=7; const rnd=()=>{ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; };
+const DATA=[]; for(let i=0;i<32;i++){ const x=[rnd(),rnd(),rnd()]; DATA.push({x,y:(x[0]+x[1]-x[2]>0.5)?1:0}); }
+const SZ=[3,4,4,1]; let W,B,fl;
+function flInit(){
+  seed=20261112; W=[];B=[];
+  for(let l=0;l<3;l++){ W.push([]);B.push([]); for(let j=0;j<SZ[l+1];j++){ B[l].push(0); W[l].push([]); for(let i=0;i<SZ[l];i++)W[l][j].push((rnd()*2-1)*0.9); } }
+  fl={n:0,ph:0,t:0,play:true,fast:false,hist:[],loss:0,acc:0,k:0};
+  flEval(); fl.hist.push(fl.loss); flColors(); flSample(); flStats(); flPlot(); flPhase();
+}
+function fwd(x){ const a=[x]; for(let l=0;l<3;l++){ const o=[]; for(let j=0;j<SZ[l+1];j++){ let z=B[l][j]; for(let i=0;i<SZ[l];i++)z+=W[l][j][i]*a[l][i]; o.push(l<2?Math.tanh(z):sigmoid(z)); } a.push(o); } return a; }
+function flEval(){ let L=0,c=0; for(const d of DATA){ const p=Math.min(1-1e-7,Math.max(1e-7,fwd(d.x)[3][0])); L+=-(d.y*Math.log(p)+(1-d.y)*Math.log(1-p)); if((p>0.5?1:0)===d.y)c++; } fl.loss=L/DATA.length; fl.acc=c/DATA.length; }
+function flTrain(){
+  const lr=0.6, gW=W.map(l=>l.map(r=>r.map(()=>0))), gB=B.map(l=>l.map(()=>0));
+  for(const d of DATA){ const a=fwd(d.x); let del=[a[3][0]-d.y];
+    for(let l=2;l>=0;l--){ const prev=new Array(SZ[l]).fill(0);
+      for(let j=0;j<SZ[l+1];j++){ gB[l][j]+=del[j]; for(let i=0;i<SZ[l];i++){ gW[l][j][i]+=del[j]*a[l][i]; prev[i]+=del[j]*W[l][j][i]; } }
+      if(l>0) del=prev.map((v,i)=>v*(1-a[l][i]*a[l][i])); } }
+  const n=DATA.length;
+  for(let l=0;l<3;l++)for(let j=0;j<SZ[l+1];j++){ B[l][j]-=lr*gB[l][j]/n; for(let i=0;i<SZ[l];i++)W[l][j][i]-=lr*gW[l][j][i]/n; }
+  fl.n++; flEval(); fl.hist.push(fl.loss);
+}
+function flColors(flash){
+  const c=e5Geo.attributes.color;
+  net5.edges.forEach((e,k)=>{ const w=W[e.l][e.j][e.i], m=Math.min(1,Math.abs(w)/1.6)*0.85+0.1+(flash||0);
+    const r=w>=0?0.35:1.0, g=w>=0?0.62:0.36, b=w>=0?1.0:0.32;
+    c.setXYZ(k*2,r*m,g*m,b*m); c.setXYZ(k*2+1,r*m,g*m,b*m); });
+  c.needsUpdate=true;
+}
+function flSample(){ const d=DATA[fl.k%DATA.length], p=fwd(d.x)[3][0]; fl.cur={d,p};
+  fl5In.forEach((o,i)=>o.el.textContent='x'+(i+1)+' = '+fmt(d.x[i],2)); fl5Out.el.textContent='ŷ = ?'; fl5Y.el.textContent='Правильный ответ y = '+d.y; }
+function flCrew(){ if(fl.acc>=0.9){ act('moa','cheer','E01'); say('moa','Доля верных <b>'+Math.round(fl.acc*100)+'%</b>! Вы хорошо учитесь.'); } else { act('moa','idle'); say('moa','Пока '+Math.round(fl.acc*100)+'% — ещё немного!'); } }
+function flStats(){ flCrew(); $('#flN').textContent=fl.n; $('#flL').textContent=fmt(fl.loss); $('#flA').textContent=Math.round(fl.acc*100)+'%'; }
+const PH=['1 Прямой проход','2 Расчёт потери','3 Обратный проход','4 Обновление весов'];
+function flPhase(){ bpMat.opacity=fl.ph===2?1:0.3; fl5Ph.el.textContent=PH[fl.ph]; $$('#flSteps li').forEach((li,i)=>li.classList.toggle('now',i===fl.ph)); }
+function flPlot(){
+  const cv=$('#lossplot'), c=cv.getContext('2d'), w=cv.width, h=cv.height, H=fl.hist;
+  c.clearRect(0,0,w,h); c.strokeStyle='#27345a'; c.lineWidth=1;
+  for(let i=1;i<4;i++){ c.beginPath(); c.moveTo(0,h*i/4); c.lineTo(w,h*i/4); c.stroke(); }
+  const mx=Math.max(0.8,H[0]||0.8), n=Math.max(40,H.length-1);
+  c.strokeStyle='#b79cff'; c.lineWidth=4; c.beginPath();
+  H.forEach((v,i)=>{ const x=14+(w-28)*i/n, y=h-14-(h-28)*Math.min(1,v/mx); i?c.lineTo(x,y):c.moveTo(x,y); }); c.stroke();
+  c.fillStyle='#9aa7c7'; c.font='22px sans-serif'; c.fillText(fmt(mx,2),8,26); c.fillText('0',8,h-8);
+  c.textAlign='right'; c.fillText('Цикл '+(H.length-1),w-8,h-8); c.textAlign='left';
+}
+const DUR=[0.9,0.7,0.9,0.5];
+function flTick(dt){
+  if(!fl.play)return;
+  const sp=fl.fast?5:1; fl.t+=dt*sp;
+  const d=DUR[fl.ph], p=Math.min(1,fl.t/d);
+  if(fl.ph===0||fl.ph===2){
+    const back=fl.ph===2;
+    net5.edges.forEach((e,k)=>{ const m=p5[k]; const lt=back?(p*3-(2-e.l)):(p*3-e.l);
+      if(lt<0||lt>1){ m.visible=false; return; } m.visible=true; m.material.color.setHex(back?0xffa94d:0x9fd0ff);
+      m.position.lerpVectors(back?e.b:e.a,back?e.a:e.b,lt); });
+  }
+  if(fl.t>=d){
+    fl.t=0; p5.forEach(m=>m.visible=false);
+    if(fl.ph===0){ fl5Out.el.textContent='ŷ = '+fmt(fl.cur.p,2); }
+    if(fl.ph===1){ }
+    if(fl.ph===2){ const steps=fl.fast?5:1; for(let i=0;i<steps;i++)flTrain(); flColors(0.35); flStats(); flPlot(); }
+    if(fl.ph===3){ flColors(); fl.k++; flSample(); }
+    fl.ph=(fl.ph+1)%4; flPhase();
+    if(fl.ph===1){ act('sia','referee'); say('sia','Разница <b>'+fmt(Math.abs(fl.cur.p-fl.cur.d.y),2)+'</b>. '+(((fl.cur.p>0.5?1:0)===fl.cur.d.y)?'Угадали.':'Промахнулись.')); } else if(fl.ph===2){ act('sia','idle'); }
+    if(fl.ph===1){ const c=fl.cur; fl5Y.el.textContent='Правильный ответ y = '+c.d.y+' · разница '+fmt(Math.abs(c.p-c.d.y),2); }
+  }
+}
+$('#flPlay').onclick=()=>{ fl.play=!fl.play; $('#flPlay').textContent=fl.play?'⏸ Пауза':'▶ Далее'; };
+$('#flFast').onclick=e=>{ fl.fast=!fl.fast; e.target.setAttribute('aria-pressed',fl.fast); };
+$('#flReset').onclick=()=>{ flInit(); $('#flPlay').textContent='⏸ Пауза'; $('#flFast').setAttribute('aria-pressed','false'); };
+flInit();
+
+/* ================= 위층: 뉴런 하나의 설계도 ================= */
+beginStation();
+const sky=new T.Group(); sky.position.set(0,19,-9); sky.rotation.x=-0.5; G.add(sky); sky.updateMatrixWorld(true);
+const sp=(x,y,z)=>sky.localToWorld(V(x,y,z||0));
+const NAVY=0x3b55a5, PINKD=0xff3d8f;
+function arrow(a,b,r,color){ const d=new T.Vector3().subVectors(b,a).normalize(), e=b.clone().addScaledVector(d,-0.5);
+  tube(a,e,r,color,sky); const c=new T.Mesh(new T.ConeGeometry(r*3.2,0.6,12),new T.MeshStandardMaterial({color}));
+  c.position.copy(b).addScaledVector(d,-0.3); c.quaternion.setFromUnitVectors(UP,d); sky.add(c); }
+const skySeg=[];
+(function(){
+  const SG=V(-0.6,0,0), ys=[3.7,1.5,-0.7,-3.7], nm=['1','2','3','n'];
+  ball(SG,1.7,NAVY,0.25,sky); label('Σ',sp(-0.6,0,1.8),'sig',6);
+  ys.forEach((y,k)=>{
+    const a=V(-10.2,y,0), w=V(-6.8,y*0.82,0);
+    tube(a,w,0.05,0x5b7bd6,sky); ball(w,0.78,NAVY,0.25,sky);
+    const d=new T.Vector3().subVectors(SG,w).normalize();
+    arrow(w.clone().addScaledVector(d,0.78),SG.clone().addScaledVector(d,-1.75),0.05,0x5b7bd6);
+    label('x<sub>'+nm[k]+'</sub>',sp(-11,y,0),'sym',6); label('w<sub>'+nm[k]+'j</sub>',sp(-6.8,y*0.82,0.9),'sym',6);
+    skySeg.push([sp(a.x,a.y),sp(-2.2,d.y/d.x*(-2.2+0.6))]);
+  });
+  label('⋮',sp(-11,-2.3,0),'sym',6);
+  label('Входы inputs',sp(-11,5.2,0),'stage',6); label('Веса weights',sp(-6.8,4.6,0),'stage',6);
+  arrow(V(1.1,0,0),V(3.1,0,0),0.06,0x5b7bd6); label('S<sub>j</sub>',sp(2.1,0.8,0),'sym',6);
+  const bg=new T.BoxGeometry(2.8,2.4,0.5);
+  const bm=new T.Mesh(bg,new T.MeshStandardMaterial({color:0xf4f7ff,transparent:true,opacity:0.92})); bm.position.set(4.5,0,0); sky.add(bm);
+  const be=new T.LineSegments(new T.EdgesGeometry(bg),new T.LineBasicMaterial({color:NAVY})); be.position.copy(bm.position); sky.add(be);
+  const cv=[]; for(let i=0;i<=40;i++){ const x=-6+i*0.3; cv.push(V(4.5+x/6*1.25,-0.85+sigmoid(x)*1.7,0.27)); }
+  for(let i=0;i<40;i++) tube(cv[i],cv[i+1],0.035,NAVY,sky);
+  for(let i=0;i<7;i++){ const t0=-1.3+i*0.4; tube(V(4.5+t0,0,0.27),V(4.5+t0+0.2,0,0.27),0.02,PINKD,sky); if(i<6) tube(V(4.5,-1.1+i*0.4,0.27),V(4.5,-0.9+i*0.4,0.27),0.02,PINKD,sky); }
+  label('Функция активации Activation function',sp(4.5,2.1,0),'stage',6);
+  arrow(V(5.9,0,0),V(10,0,0),0.06,0x5b7bd6); label('O<sub>j</sub>',sp(7.0,0.8,0),'sym',6);
+  const N=34, rg=new T.TorusGeometry(5.7,0.1,6,8,Math.PI*2/N*0.55), rm=new T.MeshBasicMaterial({color:PINKD});
+  for(let i=0;i<N;i++){ const m=new T.Mesh(rg,rm); m.position.set(2.5,0,0); m.rotation.z=i*Math.PI*2/N; sky.add(m); }
+  label('Внутри розового пунктира = один нейрон',sp(2.5,-6.4,0),'note',6);
+  label('Верхний этаж · чертёж одного нейрона',sp(0,7.4,0),'title',6);
+  skySeg.push([sp(1.1,0),sp(10,0)]);
+  // 아래층으로 내려가는 빛줄기
+  const bmat=new T.MeshBasicMaterial({color:PINKD,transparent:true,opacity:0.38,depthWrite:false});
+  [[sp(-0.6,-1.7),V(X.box,5.1,S3.cz)],[sp(4.5,-1.2),V(S4.cx,5.4,S4.cz)],[sp(9.2,-0.3),V(S2.cx,net2.top+0.3,S2.cz)]].forEach(q=>{
+    const m=new T.Mesh(cylGeo,bmat); place(m,q[0],q[1],0.07); G.add(m); });
+})();
+const skyP=skySeg.map((q,k)=>({m:pulse(k===4?0xffd76a:0xffffff),q}));
+
+/* ================= 카메라 ================= */
+const VIEW=[
+  {t:[0,6.5,1],r:66,th:0,ph:0.9},
+  {t:[S1.cx+0.6,1.8,S1.cz+0.6],r:22,th:-0.5,ph:1.02},
+  {t:[S2.cx-0.6,3.0,S2.cz+1.2],r:20.5,th:0.25,ph:1.26},
+  {t:[0.6,3.3,S3.cz],r:25,th:0,ph:1.32},
+  {t:[S4.cx+0.4,3.0,S4.cz+1.2],r:19.5,th:-0.12,ph:1.3},
+  {t:[S5.cx,2.9,S5.cz+1.4],r:21,th:0.2,ph:1.26},
+  {t:[0,12.5,-5],r:40,th:0,ph:1.2}
+];
+const need=[1.75,1.3,1.3,2.25,1.3,1.3,2.0]; // 구역별로 필요한 가로/세로 비
+const cur={x:0,y:1.5,z:3.6,r:60,th:0.5,ph:0.6}, goal={x:0,y:1.5,z:3.6,r:47,th:0,ph:0.8};
+let aspect=1.5;
+function goView(i){ const v=VIEW[i]; goal.x=v.t[0];goal.y=v.t[1];goal.z=v.t[2]; goal.th=v.th; goal.ph=v.ph; goal.r=v.r*Math.max(1,need[i]/aspect); }
+const names=['overview','loss','network','neuron','activation','training','blueprint'];
+function setActive(i,noHash){
+  active=i; goView(i);
+  groups.forEach((g,k)=>{ if(g) g.visible=(i===0||i===6||k===i); });
+  $$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===i));
+  $$('#panel section').forEach(s=>s.classList.toggle('on',+s.dataset.p===i));
+  $('#panel').scrollTop=0;
+  $('#hint').textContent = i===1 ? 'Нажмите на ландшафт — шарик стартует оттуда · тащить: вращать' : (i===0?'Перетаскивание: вращение · колесо/два пальца: масштаб · нажатие на раздел: войти':'Перетаскивание: вращение · колесо/два пальца: масштаб');
+  if(!noHash){ try{ history.replaceState(null,'','#'+names[i]); }catch(e){ } }
+}
+$$('[data-s]').forEach(b=>b.addEventListener('click',()=>setActive(+b.dataset.s)));
+window.addEventListener('hashchange',()=>{ const i=names.indexOf(location.hash.slice(1)); if(i>=0&&i!==active)setActive(i,true); });
+
+/* 포인터 조작 */
+const ptrs=new Map(); let moved=0, pinch=0;
+canvas.addEventListener('pointerdown',e=>{ canvas.setPointerCapture(e.pointerId); ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=0;
+  if(ptrs.size===2){ const a=[...ptrs.values()]; pinch=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y); } });
+canvas.addEventListener('pointermove',e=>{
+  const p=ptrs.get(e.pointerId); if(!p)return;
+  const dx=e.clientX-p.x, dy=e.clientY-p.y; p.x=e.clientX; p.y=e.clientY; moved+=Math.abs(dx)+Math.abs(dy);
+  if(ptrs.size===1){ goal.th-=dx*0.006; goal.ph=Math.max(0.2,Math.min(1.52,goal.ph-dy*0.005)); }
+  else if(ptrs.size===2){ const a=[...ptrs.values()], d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y); if(pinch){ goal.r=Math.max(6,Math.min(110,goal.r*pinch/d)); } pinch=d; }
+});
+const ray=new T.Raycaster(), ndc=new T.Vector2();
+function endPtr(e){
+  const had=ptrs.has(e.pointerId); ptrs.delete(e.pointerId); if(ptrs.size<2)pinch=0;
+  if(!had||moved>6||e.type!=='pointerup')return;
+  const r=canvas.getBoundingClientRect(); ndc.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+  ray.setFromCamera(ndc,camera);
+  if(active===1){ const h=ray.intersectObject(surfMesh)[0];
+    if(h){ gdStart(Math.max(-2,Math.min(2,(h.point.x-S1.cx)/S1.k)),Math.max(-2,Math.min(2,(h.point.z-S1.cz)/S1.k))); gdPlay(true); return; } }
+  if(active===0){ const h=ray.intersectObjects(slabs)[0]; if(h)setActive(h.object.userData.st); }
+}
+canvas.addEventListener('pointerup',endPtr); canvas.addEventListener('pointercancel',endPtr);
+canvas.addEventListener('wheel',e=>{ e.preventDefault(); goal.r=Math.max(6,Math.min(110,goal.r*Math.exp(e.deltaY*0.001))); },{passive:false});
+
+/* 크기 */
+let W0=0,H0=0;
+function resize(){ const w=stage.clientWidth,h=stage.clientHeight; if(!w||!h||(w===W0&&h===H0))return; W0=w;H0=h;
+  renderer.setSize(w,h,false); aspect=w/h; camera.aspect=aspect; camera.updateProjectionMatrix(); goView(active); }
+if(window.ResizeObserver) new ResizeObserver(resize).observe(stage); window.addEventListener('resize',resize); resize();
+
+/* 루프 */
+const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(still){ Object.assign(cur,goal); }
+let last=performance.now(), time=0;
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000); last=now; time+=dt;
+  const k=still?1:1-Math.pow(0.002,dt);
+  for(const a in cur)cur[a]+=(goal[a]-cur[a])*k;
+  const sp=Math.sin(cur.ph);
+  camera.position.set(cur.x+cur.r*sp*Math.sin(cur.th),cur.y+cur.r*Math.cos(cur.ph),cur.z+cur.r*sp*Math.cos(cur.th));
+  camera.lookAt(cur.x,cur.y,cur.z);
+  // ① 경사하강
+  if(gd.play){ gd.t+=dt; if(gd.t>0.16){ gd.t=0; gdStep(); } }
+  // ② 신호
+  for(const p of p2){ p.t+=dt*p.sp; if(p.t>=1){ p.t=0; p2Next(p); }
+    p.m.position.lerpVectors(net2.nodes[p.l][p.i],net2.nodes[p.l+1][p.j],p.t); }
+  // ③ 뉴런 신호
+  skyP.forEach((p,k)=>{ p.m.position.lerpVectors(p.q[0],p.q[1],(time*0.4+k*0.17)%1); });
+  for(const p of nPulses){ const s=nSeg[p.seg], t=(time*0.55+p.off)%1; p.m.position.lerpVectors(s[0],s[1],t); }
+  // ⑤ 학습
+  flTick(dt);
+  for(const k in cast){ const o=cast[k].obj; if(o)o.userData.update(time); }
+  renderer.render(scene,camera);
+  updateLabels(W0,H0);
+  requestAnimationFrame(frame);
+}
+const h0=names.indexOf(location.hash.slice(1)); setActive(h0>0?h0:0,true);
+requestAnimationFrame(frame);
+})();
+
+/* ---------- 발표 보기 ---------- */
+(function(){const $q=x=>document.querySelector(x),PORD=[0,6,1,2,3,4,5];
+const curS=()=>{const b=$q('#tabs button[aria-pressed="true"]');return b?+b.dataset.s:0;};
+const goS=i=>{const b=$q('#tabs button[data-s="'+i+'"]');if(b){b.click();$q('#pName').textContent='Вестибюль · '+b.textContent;}};
+const pStep=d=>{const k=PORD.indexOf(curS());goS(PORD[(k+d+PORD.length)%PORD.length]);};
+function present(on){document.body.classList.toggle('present',on);if(on){goS(curS());try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}}
+  else{try{document.fullscreenElement&&document.exitFullscreen();}catch(e){}}window.dispatchEvent(new Event('resize'));}
+$q('#pOn').addEventListener('click',()=>present(true));$q('#pX').addEventListener('click',()=>present(false));
+$q('#pL').addEventListener('click',()=>pStep(-1));$q('#pR').addEventListener('click',()=>pStep(1));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('present'))present(false);});
+document.addEventListener('keydown',e=>{if(!document.body.classList.contains('present')||/INPUT|SELECT/.test(e.target.tagName))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();pStep(1);}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();pStep(-1);}else if(e.key==='Escape')present(false);});
+if(new URLSearchParams(location.search).get('present')==='1')present(true);})();
+</script>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">Здесь собраны понятия, методы, биологические соответствия, утверждения и открытые вопросы со страницы. Ищите, нажимайте на пункт, чтобы увидеть связи, и «перейти к объяснению», чтобы вернуться к тексту.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">Скачать указатель знаний с источниками в файл. Для Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), объединения нескольких страниц (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "math_behind_ai__index", "nodes": [{"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "loss", "ru": "Потеря"}, "page": "math_behind_ai__index", "anchor": "#panel", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "dl", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.", "ru": "Число, показывающее, насколько нарисованная картинка отличается от правильной. На этой странице — среднее квадрата разниц пикселей."}}, {"id": "lab:concept/activation-function", "type": "Concept", "label": {"ko": "활성화 함수", "en": "Activation function", "ru": "Функция активации"}, "page": "math_behind_ai__index", "anchor": "#panel", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가중합을 비선형으로 바꾸는 함수. 시그모이드, tanh, ReLU 등이 있고, 없으면 층을 쌓아도 직선 하나와 같다.", "ru": "Функция, превращающая взвешенную сумму в нелинейный результат. Сигмоида, tanh, ReLU и др. Без неё сложенные слои равны одной прямой."}}, {"id": "lab:concept/single-neuron", "type": "Concept", "label": {"ko": "뉴런 하나", "en": "Single neuron", "ru": "Один нейрон"}, "page": "math_behind_ai__index", "anchor": "#panel", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가중합 z = Σwx + b를 만들고 활성화 함수를 거쳐 내보내는 단위. 파라미터 3개(입력 2개일 때).", "ru": "Единица, которая считает взвешенную сумму z = Σwx + b, пропускает её через функцию активации и выдаёт результат. При двух входах — три параметра."}}, {"id": "lab:method/backpropagation", "type": "Method", "label": {"ko": "역전파", "en": "Backpropagation", "ru": "Обратный проход"}, "page": "math_behind_ai__index", "anchor": "#panel", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "출력의 오차를 누구 책임인가에 따라 거꾸로 나눠 주는 계산.", "ru": "Расчёт, который делит ошибку выхода обратно между тем, кто за неё ответствен."}}, {"id": "lab:concept/learning-rate", "type": "Term", "label": {"ko": "학습률", "en": "Learning rate", "ru": "Скорость обучения"}, "page": "math_behind_ai__index", "anchor": "#panel", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "새 나무의 예측을 반영하는 배수.", "ru": "Коэффициент, с которым учитывается предсказание нового дерева."}}, {"id": "lab:concept/bias", "type": "Concept", "label": {"ko": "편향", "en": "Bias", "ru": "Смещение"}, "page": "math_behind_ai__index", "anchor": "#panel", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가중합에 더하는 값. 얼마나 쉽게 반응할지를 정한다.", "ru": "Значение, добавляемое к взвешенной сумме. Определяет, насколько легко нейрон срабатывает."}}, {"id": "lab:concept/weight-and-bias", "type": "Concept", "label": {"ko": "가중치와 편향", "en": "Weights and bias", "ru": "Веса и смещение"}, "page": "math_behind_ai__index", "anchor": "#panel", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "학습으로 바뀌는 숫자. 이 페이지의 별명은 손잡이.", "ru": "Числа, которые меняются при обучении. На этой странице их называют ручками."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient", "ru": "Наклон"}, "page": "math_behind_ai__index", "anchor": "#panel", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.", "ru": "На сколько меняется потеря при очень малом изменении переменной. Чтобы уменьшить потерю, двигаются в сторону, противоположную наклону."}}, {"id": "lab:term/hidden-layer", "type": "Term", "label": {"ko": "은닉층", "en": "hidden layer", "ru": "Скрытый слой"}, "page": "math_behind_ai__index", "anchor": "#gdS", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "입력과 출력 사이의 층. 입력을 새 좌표(특성)로 바꾼다.", "ru": "Слой между входом и выходом. Превращает входы в новые координаты (признаки)."}}, {"id": "lab:concept/local-minimum", "type": "Concept", "label": {"ko": "작은 웅덩이(국소 최솟값)", "en": "Local minimum", "ru": "Маленькая ямка (локальный минимум)"}, "page": "math_behind_ai__index", "anchor": "#gdS", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "rl", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "정답은 아닌데 한 자리만 바꿔서는 벌점이 줄지 않는 곳.", "ru": "Неверный ответ, но изменение одного разряда не уменьшает штраф."}}, {"id": "lab:method/relu", "type": "Method", "label": {"ko": "ReLU", "en": "Rectified linear unit"}, "page": "math_behind_ai__index", "anchor": "#panel", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ai", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "0보다 작은 값을 0으로 바꾸는 규칙. f(x) = max(0, x).", "ru": "Правило, которое заменяет значения меньше нуля нулём: f(x) = max(0, x)."}}, {"id": "lab:method/energy-descent", "type": "Method", "label": {"ko": "공 굴리기(에너지 내려가기)", "en": "Energy descent inference", "ru": "Катить шарик (спуск энергии)"}, "page": "math_behind_ai__index", "anchor": "#panel", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ai", "dl", "rl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "힌트 고정 → 빈자리 아무 숫자 → 벌점이 큰 자리를 벌점이 줄어드는 숫자로 → 가끔 흔들기 → 멈춤선에서 멈춤.", "ru": "Зафиксировать подсказки → заполнить пустые места любыми цифрами → заменять цифры, которые дают большой штраф, на те, что уменьшают штраф → иногда встряхнуть → остановиться на линии останова."}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention", "ru": "Головы (многоголовое внимание)"}, "page": "math_behind_ai__index", "anchor": "#panel", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ai", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.", "ru": "Ветвь, в которой самовнимание выполняется несколько раз с разными Q, K и V. В этом выпуске используется 4 головы."}}, {"id": "lab:concept/sigmoid", "type": "Concept", "label": {"ko": "시그모이드", "en": "Sigmoid", "ru": "Сигмоида"}, "page": "math_behind_ai__index", "anchor": "#panel", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "점수를 0~1 사이 확률로 바꾸는 함수.", "ru": "Функция, которая превращает оценку в вероятность от 0 до 1."}}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function", "ru": "Функция потерь"}, "page": "math_behind_ai__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/activation-function", "type": "Topic", "label": {"ko": "활성화 함수", "en": "Activation function", "ru": "Функция активации"}, "page": "math_behind_ai__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/backpropagation", "type": "Topic", "label": {"ko": "역전파", "en": "Backpropagation", "ru": "Обратный проход"}, "page": "math_behind_ai__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/gradient-descent", "type": "Topic", "label": {"ko": "경사하강법", "en": "Gradient descent", "ru": "Градиентный спуск"}, "page": "math_behind_ai__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/unbiasedness", "type": "Topic", "label": {"ko": "불편성", "en": "Unbiasedness", "ru": "Несмещённость"}, "page": "math_behind_ai__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/weights-and-biases", "type": "Topic", "label": {"ko": "가중치와 편향", "en": "Weights and biases", "ru": "Веса и смещение"}, "page": "math_behind_ai__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization", "ru": "Математика матанализа и оптимизации"}, "page": "math_behind_ai__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/mlp", "type": "Topic", "label": {"ko": "다층 퍼셉트론", "en": "Multilayer perceptron", "ru": "Многослойный перцептрон"}, "page": "math_behind_ai__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention", "ru": "Многоголовое внимание"}, "page": "math_behind_ai__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#panel", "confidence": "medium"}, {"s": "lab:concept/activation-function", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#panel", "confidence": "medium"}, {"s": "lab:method/backpropagation", "p": "lab:broader", "o": "lab:topic/backpropagation", "anchor": "#panel", "confidence": "medium"}, {"s": "lab:concept/learning-rate", "p": "lab:broader", "o": "lab:topic/gradient-descent", "anchor": "#panel", "confidence": "medium"}, {"s": "lab:concept/bias", "p": "lab:broader", "o": "lab:topic/unbiasedness", "anchor": "#panel", "confidence": "medium"}, {"s": "lab:concept/weight-and-bias", "p": "lab:broader", "o": "lab:topic/weights-and-biases", "anchor": "#panel", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#panel", "confidence": "medium"}, {"s": "lab:term/hidden-layer", "p": "lab:broader", "o": "lab:topic/mlp", "anchor": "#gdS", "confidence": "medium"}, {"s": "lab:method/relu", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#panel", "confidence": "medium"}, {"s": "lab:method/energy-descent", "p": "lab:broader", "o": "lab:topic/gradient-descent", "anchor": "#panel", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#panel", "confidence": "medium"}, {"s": "lab:concept/sigmoid", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#panel", "confidence": "medium"}, {"s": "lab:method/energy-descent", "p": "lab:hasLimitation", "o": "lab:concept/local-minimum", "anchor": "#panel", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/loss", "p": "lab:prerequisiteOf", "o": "lab:concept/gradient", "anchor": "#panel", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/loss", "p": "lab:prerequisiteOf", "o": "lab:method/backpropagation", "anchor": "#panel", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/sigmoid", "p": "lab:partOf", "o": "lab:concept/single-neuron", "anchor": "#panel", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/backpropagation", "p": "lab:solves", "o": "lab:concept/gradient", "anchor": "#panel", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/relu", "p": "lab:partOf", "o": "lab:concept/activation-function", "anchor": "#panel", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"신경망 연구소 로비 — AI 뒤에 있는 수학","schema:dateCreated":"2026-11-24","schema:version":"1.1","dct:isPartOf":"신경망 연구소 — 3D로 설명하는 AI","schema:about":[{"@id":"lab:concept/loss"},{"@id":"lab:concept/activation-function"},{"@id":"lab:concept/single-neuron"},{"@id":"lab:method/backpropagation"},{"@id":"lab:concept/learning-rate"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"loss","@language":"en"}],"skos:definition":[{"@value":"그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"math_behind_ai__index","lab:anchor":"#panel","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}],"lab:prerequisiteOf":[{"@id":"lab:concept/gradient"},{"@id":"lab:method/backpropagation"}]},{"@id":"lab:concept/activation-function","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"활성화 함수","@language":"ko"},{"@value":"Activation function","@language":"en"}],"skos:definition":[{"@value":"가중합을 비선형으로 바꾸는 함수. 시그모이드, tanh, ReLU 등이 있고, 없으면 층을 쌓아도 직선 하나와 같다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"math_behind_ai__index","lab:anchor":"#panel","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}]},{"@id":"lab:concept/single-neuron","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"뉴런 하나","@language":"ko"},{"@value":"Single neuron","@language":"en"}],"skos:definition":[{"@value":"가중합 z = Σwx + b를 만들고 활성화 함수를 거쳐 내보내는 단위. 파라미터 3개(입력 2개일 때).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"math_behind_ai__index","lab:anchor":"#panel"},{"@id":"lab:method/backpropagation","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"역전파","@language":"ko"},{"@value":"Backpropagation","@language":"en"}],"skos:definition":[{"@value":"출력의 오차를 누구 책임인가에 따라 거꾸로 나눠 주는 계산.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"math_behind_ai__index","lab:anchor":"#panel","lab:broader":[{"@id":"lab:topic/backpropagation"}],"skos:broader":[{"@id":"lab:topic/backpropagation"}],"lab:solves":[{"@id":"lab:concept/gradient"}]},{"@id":"lab:concept/learning-rate","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"학습률","@language":"ko"},{"@value":"Learning rate","@language":"en"}],"skos:definition":[{"@value":"새 나무의 예측을 반영하는 배수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"math_behind_ai__index","lab:anchor":"#panel","lab:broader":[{"@id":"lab:topic/gradient-descent"}],"skos:broader":[{"@id":"lab:topic/gradient-descent"}]},{"@id":"lab:concept/bias","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"편향","@language":"ko"},{"@value":"Bias","@language":"en"}],"skos:definition":[{"@value":"가중합에 더하는 값. 얼마나 쉽게 반응할지를 정한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"math_behind_ai__index","lab:anchor":"#panel","lab:broader":[{"@id":"lab:topic/unbiasedness"}],"skos:broader":[{"@id":"lab:topic/unbiasedness"}]},{"@id":"lab:concept/weight-and-bias","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중치와 편향","@language":"ko"},{"@value":"Weights and bias","@language":"en"}],"skos:definition":[{"@value":"학습으로 바뀌는 숫자. 이 페이지의 별명은 손잡이.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"math_behind_ai__index","lab:anchor":"#panel","lab:broader":[{"@id":"lab:topic/weights-and-biases"}],"skos:broader":[{"@id":"lab:topic/weights-and-biases"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"math_behind_ai__index","lab:anchor":"#panel","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:term/hidden-layer","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"은닉층","@language":"ko"},{"@value":"hidden layer","@language":"en"}],"skos:definition":[{"@value":"입력과 출력 사이의 층. 입력을 새 좌표(특성)로 바꾼다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"math_behind_ai__index","lab:anchor":"#gdS","lab:broader":[{"@id":"lab:topic/mlp"}],"skos:broader":[{"@id":"lab:topic/mlp"}]},{"@id":"lab:concept/local-minimum","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"작은 웅덩이(국소 최솟값)","@language":"ko"},{"@value":"Local minimum","@language":"en"}],"skos:definition":[{"@value":"정답은 아닌데 한 자리만 바꿔서는 벌점이 줄지 않는 곳.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"math_behind_ai__index","lab:anchor":"#gdS"},{"@id":"lab:method/relu","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"ReLU","@language":"ko"},{"@value":"Rectified linear unit","@language":"en"}],"skos:definition":[{"@value":"0보다 작은 값을 0으로 바꾸는 규칙. f(x) = max(0, x).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"math_behind_ai__index","lab:anchor":"#panel","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}],"lab:partOf":[{"@id":"lab:concept/activation-function"}]},{"@id":"lab:method/energy-descent","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"공 굴리기(에너지 내려가기)","@language":"ko"},{"@value":"Energy descent inference","@language":"en"}],"skos:definition":[{"@value":"힌트 고정 → 빈자리 아무 숫자 → 벌점이 큰 자리를 벌점이 줄어드는 숫자로 → 가끔 흔들기 → 멈춤선에서 멈춤.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"math_behind_ai__index","lab:anchor":"#panel","lab:broader":[{"@id":"lab:topic/gradient-descent"}],"skos:broader":[{"@id":"lab:topic/gradient-descent"}],"lab:hasLimitation":[{"@id":"lab:concept/local-minimum"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"math_behind_ai__index","lab:anchor":"#panel","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:concept/sigmoid","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"시그모이드","@language":"ko"},{"@value":"Sigmoid","@language":"en"}],"skos:definition":[{"@value":"점수를 0~1 사이 확률로 바꾸는 함수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"math_behind_ai__index","lab:anchor":"#panel","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}],"lab:partOf":[{"@id":"lab:concept/single-neuron"}]},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"math_behind_ai__index","lab:anchor":"#kg"},{"@id":"lab:topic/activation-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"활성화 함수","@language":"ko"},{"@value":"Activation function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"math_behind_ai__index","lab:anchor":"#kg"},{"@id":"lab:topic/backpropagation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"역전파","@language":"ko"},{"@value":"Backpropagation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"math_behind_ai__index","lab:anchor":"#kg"},{"@id":"lab:topic/gradient-descent","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"math_behind_ai__index","lab:anchor":"#kg"},{"@id":"lab:topic/unbiasedness","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"불편성","@language":"ko"},{"@value":"Unbiasedness","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"math_behind_ai__index","lab:anchor":"#kg"},{"@id":"lab:topic/weights-and-biases","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"가중치와 편향","@language":"ko"},{"@value":"Weights and biases","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"math_behind_ai__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"math_behind_ai__index","lab:anchor":"#kg"},{"@id":"lab:topic/mlp","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"다층 퍼셉트론","@language":"ko"},{"@value":"Multilayer perceptron","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"math_behind_ai__index","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"math_behind_ai__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Холл лаборатории нейросетей — математика за ИИ", "number": "04", "series": "Лаборатория нейросетей — ИИ в 3D", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/loss", "lab:concept/activation-function", "lab:concept/single-neuron", "lab:method/backpropagation", "lab:concept/learning-rate"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/ai_in_3d/math_behind_ai/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ан Сангсун (2026). Холл лаборатории нейросетей — математика за ИИ. Лаборатория нейросетей — ИИ в 3D, v1.1.", "title_ko": "신경망 연구소 로비 — AI 뒤에 있는 수학", "series_ko": "신경망 연구소 — 3D로 설명하는 AI", "suggestedCitation_ko": "안상선 (2026). 신경망 연구소 로비 — AI 뒤에 있는 수학. 신경망 연구소 — 3D로 설명하는 AI, v1.1.", "language": ["ru"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<!-- lab-kg:script -->
+<script src="../kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
