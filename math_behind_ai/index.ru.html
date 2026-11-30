@@ -160,6 +160,22 @@ body.present main{grid-template-columns:1fr}
 body.present #pbar{display:flex}
 body.present #stage{height:100vh}
 </style>
+<!-- layout-fix:kg -->
+<style data-layout-fix>
+html,body{height:auto}
+body{min-height:100%;overflow-x:hidden;overflow-y:visible}
+header{flex:none}
+main{flex:none;height:calc(100vh - var(--hdr,64px));height:calc(100dvh - var(--hdr,64px))}
+.kgx-sec{flex:none;position:relative;z-index:1;border-top:1px solid var(--line)}
+body.present{overflow:hidden;height:100%}
+body.present main{height:100vh;height:100dvh}
+body.present .kgx-sec{display:none}
+@media (max-width:860px){main{height:auto}}
+</style>
+<script>(function(){function s(){var h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();window.addEventListener('resize',s);window.addEventListener('load',s);
+if(window.ResizeObserver)document.addEventListener('DOMContentLoaded',function(){var h=document.querySelector('header');if(h)new ResizeObserver(s).observe(h);});})();</script>
+<!-- /layout-fix:kg -->
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Холл лаборатории нейросетей — математика за ИИ">
 <meta name="dc.title" content="Холл лаборатории нейросетей — математика за ИИ">
